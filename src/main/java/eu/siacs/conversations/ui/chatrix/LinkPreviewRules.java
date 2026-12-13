@@ -250,9 +250,7 @@ public final class LinkPreviewRules {
             }
             final String count = rest.substring(space + 1);
             // ASCII digits only: Character.isDigit and parseInt also take other scripts' digits
-            if (count.isEmpty()
-                    || count.length() > 2
-                    || !count.chars().allMatch(c -> c >= '0' && c <= '9')) {
+            if (count.isEmpty() || count.length() > 2 || !asciiDigits(count)) {
                 return null;
             }
             final int failures = Integer.parseInt(count);
@@ -263,6 +261,20 @@ public final class LinkPreviewRules {
         } catch (final NumberFormatException e) {
             return null;
         }
+    }
+
+    /**
+     * Only '0' to '9'. A plain loop: the String.chars stream needs Android 7 (API 24), is not
+     * covered by desugaring and crashed the app on Android 6 (release check, 2026-12-13).
+     */
+    private static boolean asciiDigits(final String s) {
+        for (int i = 0; i < s.length(); i++) {
+            final char c = s.charAt(i);
+            if (c < '0' || c > '9') {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** The server failed for now ({@link #retryAfterMillis} > 0): no preview yet, nothing final. */
