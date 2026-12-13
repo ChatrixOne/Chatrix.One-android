@@ -47,6 +47,7 @@ import eu.siacs.conversations.entities.Conversation;
 import eu.siacs.conversations.services.CallIntegration;
 import eu.siacs.conversations.services.CallIntegrationConnectionService;
 import eu.siacs.conversations.services.XmppConnectionService;
+import eu.siacs.conversations.ui.chatrix.CallRing;
 import eu.siacs.conversations.ui.util.AvatarWorkerTask;
 import eu.siacs.conversations.ui.util.MainThreadExecutor;
 import eu.siacs.conversations.ui.util.Rationals;
@@ -132,6 +133,7 @@ public class RtpSessionActivity extends XmppActivity
     private PowerManager.WakeLock mProximityWakeLock;
 
     private final Handler mHandler = new Handler();
+    private final CallRing callRing = new CallRing(); // Chatrix.One
     private final Runnable mTickExecutor =
             new Runnable() {
                 @Override
@@ -600,6 +602,7 @@ public class RtpSessionActivity extends XmppActivity
     @Override
     public void onStart() {
         super.onStart();
+        callRing.resume(); // Chatrix.One
         mHandler.postDelayed(mTickExecutor, CALL_DURATION_UPDATE_INTERVAL);
         mHandler.postDelayed(mVisibilityToggleExecutor, BUTTON_VISIBILITY_TIMEOUT);
         this.binding.remoteVideo.setOnAspectRatioChanged(this);
@@ -613,6 +616,7 @@ public class RtpSessionActivity extends XmppActivity
 
     @Override
     public void onStop() {
+        callRing.pause(); // Chatrix.One
         mHandler.removeCallbacks(mTickExecutor);
         mHandler.removeCallbacks(mVisibilityToggleExecutor);
         binding.remoteVideo.release();
@@ -922,6 +926,7 @@ public class RtpSessionActivity extends XmppActivity
             binding.usingAccount.setVisibility(View.GONE);
             binding.contactPhoto.setVisibility(View.GONE);
         }
+        callRing.show(binding.contactPhoto, CallRing.ringsIn(state)); // Chatrix.One
     }
 
     private void updateSupportWarning(final RtpEndUserState state, final Contact contact) {
