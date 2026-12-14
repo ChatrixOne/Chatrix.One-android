@@ -10,4 +10,6 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Erabili Google push ordezko gisa</string>
     <string name="pref_google_push_summary">Aplikazioa esnatzen du bateria-aurrezte oldarkorrak atzeko planoko konexioa ixten badu. Ez zaio mezuen daturik bidaltzen Googleri.</string>
+    <string name="pref_fullscreen_notification">Pantaila osoko jakinarazpenak</string>
+    <string name="pref_fullscreen_notification_summary">Baimendu aplikazio honi sarrerako deien jakinarazpenak pantaila osoan erakusten gailua blokeatuta dagoenean.</string>
 </resources>

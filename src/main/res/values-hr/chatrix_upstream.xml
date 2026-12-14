@@ -10,4 +10,7 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Koristi Google push kao rezervu</string>
     <string name="pref_google_push_summary">Budi aplikaciju ako agresivna ušteda baterije prekine vezu u pozadini. Googleu se ne šalju nikakvi podaci iz poruka.</string>
+    <string name="pref_fullscreen_notification">Obavijesti preko cijelog zaslona</string>
+    <string name="pref_fullscreen_notification_summary">Dopusti ovoj aplikaciji da prikazuje obavijesti o dolaznim pozivima preko cijelog zaslona kad je uređaj zaključan.</string>
+    <string name="allow">Dopusti</string>
 </resources>

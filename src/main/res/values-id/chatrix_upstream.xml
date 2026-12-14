@@ -10,4 +10,6 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Gunakan push Google sebagai cadangan</string>
     <string name="pref_google_push_summary">Membangunkan aplikasi jika penghemat baterai yang agresif memutus koneksi latar belakang. Tidak ada data pesan yang dikirim ke Google.</string>
+    <string name="pref_fullscreen_notification">Notifikasi layar penuh</string>
+    <string name="pref_fullscreen_notification_summary">Izinkan aplikasi ini menampilkan notifikasi panggilan masuk dalam layar penuh saat perangkat terkunci.</string>
 </resources>

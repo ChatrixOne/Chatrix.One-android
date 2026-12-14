@@ -10,4 +10,6 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Używej Google push za zapasowe rozwiōnzanie</string>
     <string name="pref_google_push_summary">Budzi aplikacyjo, jak agresywne szporowanie bateryje przerwie połōnczynie w tle. Do Google niy sōm posyłane żodne dane wiadōmości.</string>
+    <string name="pref_fullscreen_notification">Powiadōmiynia na cołki ekran</string>
+    <string name="pref_fullscreen_notification_summary">Przizwōl tyj aplikacyji pokazować powiadōmiynia ô przichodzōncych połōnczyniach na cołki ekran, kej telefōn je zablokowany.</string>
 </resources>

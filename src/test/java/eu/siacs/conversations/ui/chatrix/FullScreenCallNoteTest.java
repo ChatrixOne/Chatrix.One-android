@@ -3,7 +3,12 @@ package eu.siacs.conversations.ui.chatrix;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -87,6 +92,46 @@ public class FullScreenCallNoteTest {
                 }) {
             Assert.assertTrue(text, note2.contains(text));
         }
+    }
+
+    /**
+     * Every language the app offers has the dialog's texts: from upstream's strings.xml or from
+     * our chatrix_upstream.xml (2026-12-14: 14 languages showed the dialog in English).
+     */
+    @Test
+    public void dialogTextsInEveryOfferedLanguage() throws IOException {
+        final String[] keys = {
+            "pref_fullscreen_notification", "pref_fullscreen_notification_summary", "allow", "cancel"
+        };
+        final Matcher tag =
+                Pattern.compile("android:name=\"([^\"]+)\"")
+                        .matcher(read("src/main/res/xml/locales_config.xml"));
+        final List<String> missing = new ArrayList<>();
+        int languages = 0;
+        while (tag.find()) {
+            final String[] parts = tag.group(1).split("-");
+            if (parts[0].equals("en")) {
+                continue; // values/ is English
+            }
+            ++languages;
+            final Path dir =
+                    Paths.get(
+                            "src/main/res/values-"
+                                    + parts[0]
+                                    + (parts.length > 1 ? "-r" + parts[1] : ""));
+            final StringBuilder texts = new StringBuilder(read(dir.resolve("strings.xml").toString()));
+            final Path ours = dir.resolve("chatrix_upstream.xml");
+            if (Files.exists(ours)) {
+                texts.append(read(ours.toString()));
+            }
+            for (final String key : keys) {
+                if (!texts.toString().contains("<string name=\"" + key + "\">")) {
+                    missing.add(dir.getFileName() + " " + key);
+                }
+            }
+        }
+        Assert.assertTrue("locales_config read", languages >= 39);
+        Assert.assertEquals("dialog texts missing", List.of(), missing);
     }
 
     private static String read(final String path) throws IOException {

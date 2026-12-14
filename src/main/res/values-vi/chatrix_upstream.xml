@@ -10,4 +10,6 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Dùng Google push làm phương án dự phòng</string>
     <string name="pref_google_push_summary">Đánh thức ứng dụng nếu chế độ tiết kiệm pin quá mức ngắt kết nối nền. Không có dữ liệu tin nhắn nào được gửi tới Google.</string>
+    <string name="pref_fullscreen_notification">Thông báo toàn màn hình</string>
+    <string name="pref_fullscreen_notification_summary">Cho phép ứng dụng này hiển thị thông báo cuộc gọi đến ở chế độ toàn màn hình khi thiết bị bị khóa.</string>
 </resources>

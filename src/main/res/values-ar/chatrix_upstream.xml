@@ -10,4 +10,6 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">استخدام إشعارات Google الفورية كخيار احتياطي</string>
     <string name="pref_google_push_summary">يوقظ التطبيق إذا أوقف توفير البطارية الصارم الاتصال في الخلفية. لا تُرسل أي بيانات من الرسائل إلى Google.</string>
+    <string name="pref_fullscreen_notification">إشعارات ملء الشاشة</string>
+    <string name="pref_fullscreen_notification_summary">السماح لهذا التطبيق بعرض إشعارات المكالمات الواردة بملء الشاشة عندما يكون الجهاز مقفلاً.</string>
 </resources>

@@ -10,4 +10,6 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Bruk Google push som reserve</string>
     <string name="pref_google_push_summary">Vekker appen hvis aggressiv batterisparing stenger bakgrunnstilkoblingen. Ingen meldingsdata sendes til Google.</string>
+    <string name="pref_fullscreen_notification">Varslinger i fullskjerm</string>
+    <string name="pref_fullscreen_notification_summary">La denne appen vise varslinger om innkommende anrop i fullskjerm når enheten er låst.</string>
 </resources>

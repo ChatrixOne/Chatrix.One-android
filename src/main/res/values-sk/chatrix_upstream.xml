@@ -10,4 +10,7 @@
     <!-- Since 2.21.4 -->
     <string name="pref_google_push">Použiť Google push ako zálohu</string>
     <string name="pref_google_push_summary">Prebudí aplikáciu, ak agresívne šetrenie batérie ukončí pripojenie na pozadí. Do Googlu sa neodosielajú žiadne údaje zo správ.</string>
+    <string name="pref_fullscreen_notification">Oznámenia na celú obrazovku</string>
+    <string name="pref_fullscreen_notification_summary">Povoliť tejto aplikácii zobrazovať oznámenia o prichádzajúcich hovoroch na celú obrazovku, keď je zariadenie zamknuté.</string>
+    <string name="allow">Povoliť</string>
 </resources>
