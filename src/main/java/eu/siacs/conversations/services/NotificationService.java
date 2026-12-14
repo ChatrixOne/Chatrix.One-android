@@ -1037,6 +1037,9 @@ public class NotificationService {
         }
         reactionBurst.forget(conversation.getUuid());
         cancel(conversation.getUuid(), REACTION_NOTIFICATION_ID);
+        // asks the tray every time, also with reaction notifications off: after a restart (or once
+        // switched off) old ones may still show, and a "nothing shown" flag would miss one posted
+        // a moment ago (Android shows notifications with a delay); about 1 ms per chat opening
         if (none
                 && !ReactionTray.showsOthers(
                         mXmppConnectionService,
