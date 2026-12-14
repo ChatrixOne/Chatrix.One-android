@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.DynamicColorsOptions;
 import eu.siacs.conversations.AppSettings;
+import eu.siacs.conversations.R;
 
 public class SettingsUtils {
     public static void applyScreenshotSetting(final Activity activity) {
@@ -26,6 +27,8 @@ public class SettingsUtils {
                 new DynamicColorsOptions.Builder()
                         .setPrecondition(
                                 (activity, t) -> new AppSettings(activity).isDynamicColorsDesired())
+                        // Chatrix.One: own bubble in wallpaper colours (chatrix_themes.xml)
+                        .setThemeOverlay(R.style.ThemeOverlay_Chatrix_DynamicColors)
                         .build();
         DynamicColors.applyToActivitiesIfAvailable(application, dynamicColorsOptions);
     }

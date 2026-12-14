@@ -86,6 +86,10 @@
         <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Chatrix.Medium</item>
         <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Chatrix.Large</item>
         <item name="preferenceTheme">@style/MaterialPreferenceThemeOverlay</item>
+        <!-- Chatrix.One: own bubble mint with dark text, read ticks deep green (chatrix_attrs.xml) -->
+        <item name="chatrixOwnBubble">@color/chatrix_own_bubble_light</item>
+        <item name="chatrixOnOwnBubble">@color/md_theme_light_onSurface</item>
+        <item name="chatrixTickReadOnOwnBubble">@color/chatrix_brand_deep</item>
     </style>
 
     <style name="Theme.Conversations3.Dark" parent="Theme.Material3.Dark.NoActionBar">
@@ -149,6 +153,10 @@
         <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Chatrix.Medium</item>
         <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Chatrix.Large</item>
         <item name="preferenceTheme">@style/MaterialPreferenceThemeOverlay</item>
+        <!-- Chatrix.One: own bubble as upstream (tertiary), read ticks white (chatrix_attrs.xml) -->
+        <item name="chatrixOwnBubble">?attr/colorTertiaryContainer</item>
+        <item name="chatrixOnOwnBubble">?attr/colorOnTertiaryContainer</item>
+        <item name="chatrixTickReadOnOwnBubble">?attr/colorOnTertiaryContainer</item>
     </style>
 
     <style name="MaterialPreferenceThemeOverlay" parent="@style/PreferenceThemeOverlay">

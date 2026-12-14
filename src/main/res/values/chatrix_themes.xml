@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chatrix.One: with dynamic colours (wallpaper) the own bubble keeps the wallpaper's
+         tertiary colours, as upstream; our fixed mint is only for our own palette. -->
+    <style name="ThemeOverlay.Chatrix.DynamicColors" parent="ThemeOverlay.Material3.DynamicColors.DayNight">
+        <item name="chatrixOwnBubble">?attr/colorTertiaryContainer</item>
+        <item name="chatrixOnOwnBubble">?attr/colorOnTertiaryContainer</item>
+        <item name="chatrixTickReadOnOwnBubble">?attr/colorOnTertiaryContainer</item>
+    </style>
+</resources>

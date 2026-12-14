@@ -73,6 +73,7 @@ import eu.siacs.conversations.ui.BindingAdapters;
 import eu.siacs.conversations.ui.ConversationFragment;
 import eu.siacs.conversations.ui.ConversationsActivity;
 import eu.siacs.conversations.ui.XmppActivity;
+import eu.siacs.conversations.ui.chatrix.ReadTicks;
 import eu.siacs.conversations.ui.service.AudioPlayer;
 import eu.siacs.conversations.ui.text.DividerSpan;
 import eu.siacs.conversations.ui.text.FixedURLSpan;
@@ -238,6 +239,12 @@ public class MessageAdapter extends ArrayAdapter<Message> {
                 } else {
                     setImageTint(viewHolder.indicatorReceived(), bubbleColor);
                 }
+                // Chatrix.One: delivered quiet, read bold and green (ui/chatrix/ReadTicks)
+                ReadTicks.apply(
+                        viewHolder.indicatorReceived(),
+                        status,
+                        bubbleColor == BubbleColor.TERTIARY,
+                        bubbleToOnSurfaceColor(viewHolder.indicatorReceived(), bubbleColor));
                 viewHolder.indicatorReceived().setVisibility(View.VISIBLE);
             }
         } else {
@@ -1477,7 +1484,7 @@ public class MessageAdapter extends ArrayAdapter<Message> {
                                     : com.google.android.material.R.attr.colorSurfaceContainerHigh;
                     case PRIMARY -> com.google.android.material.R.attr.colorPrimaryContainer;
                     case SECONDARY -> com.google.android.material.R.attr.colorSecondaryContainer;
-                    case TERTIARY -> com.google.android.material.R.attr.colorTertiaryContainer;
+                    case TERTIARY -> R.attr.chatrixOwnBubble; // Chatrix.One: mint in light theme
                     case WARNING -> com.google.android.material.R.attr.colorErrorContainer;
                 };
         return ColorStateList.valueOf(MaterialColors.getColor(view, colorAttributeResId));
@@ -1542,7 +1549,7 @@ public class MessageAdapter extends ArrayAdapter<Message> {
             case SURFACE, SURFACE_HIGH -> com.google.android.material.R.attr.colorOnSurface;
             case PRIMARY -> com.google.android.material.R.attr.colorOnPrimaryContainer;
             case SECONDARY -> com.google.android.material.R.attr.colorOnSecondaryContainer;
-            case TERTIARY -> com.google.android.material.R.attr.colorOnTertiaryContainer;
+            case TERTIARY -> R.attr.chatrixOnOwnBubble; // Chatrix.One
             case WARNING -> com.google.android.material.R.attr.colorOnErrorContainer;
         };
     }

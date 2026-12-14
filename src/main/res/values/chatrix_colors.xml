@@ -20,6 +20,8 @@
     <color name="chatrix_brand">#00A87A</color>
     <color name="chatrix_brand_bright">#00C896</color>
     <color name="chatrix_brand_deep">#007A59</color>
+    <!-- own message bubble, light theme (mockup "Read ticks" M; dark keeps upstream's tertiary) -->
+    <color name="chatrix_own_bubble_light">#BDEBD9</color>
     <!-- logo / splash / inputs (night values in values-night/chatrix_colors.xml) -->
     <color name="chatrix_logo">#00A87A</color>
     <color name="chatrix_window_bg">#F0F4F8</color>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chatrix.One: the own message bubble with "Colorful chat bubbles" on (upstream used
+         colorTertiaryContainer, which also paints unread badges: those stay as they are),
+         its text colour, and the bold ticks of a read message on it. Values in themes.xml
+         (light: mint, dark: upstream's tertiary) and ThemeOverlay.Chatrix.DynamicColors. -->
+    <attr name="chatrixOwnBubble" format="reference|color" />
+    <attr name="chatrixOnOwnBubble" format="reference|color" />
+    <attr name="chatrixTickReadOnOwnBubble" format="reference|color" />
+</resources>
