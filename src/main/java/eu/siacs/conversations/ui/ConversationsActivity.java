@@ -64,6 +64,7 @@ import eu.siacs.conversations.crypto.OmemoSetting;
 import eu.siacs.conversations.databinding.ActivityConversationsBinding;
 import eu.siacs.conversations.entities.Conversation;
 import eu.siacs.conversations.services.XmppConnectionService;
+import eu.siacs.conversations.ui.chatrix.FullScreenCallNote;
 import eu.siacs.conversations.ui.interfaces.OnBackendConnected;
 import eu.siacs.conversations.ui.interfaces.OnConversationArchived;
 import eu.siacs.conversations.ui.interfaces.OnConversationRead;
@@ -113,6 +114,7 @@ public class ConversationsActivity extends QrCodeProcessingActivity
     };
     private final PendingItem<Intent> pendingViewIntent = new PendingItem<>();
     private final PendingItem<ActivityResult> postponedActivityResult = new PendingItem<>();
+    private final FullScreenCallNote fullScreenCallNote = new FullScreenCallNote(); // Chatrix.One
     private ActivityConversationsBinding binding;
     private boolean mActivityPaused = true;
 
@@ -179,6 +181,7 @@ public class ConversationsActivity extends QrCodeProcessingActivity
                 return;
             }
             requestNotificationPermissionIfNeeded();
+            fullScreenCallNote.showIfNeeded(this, getPreferences()); // Chatrix.One
         }
     }
 
