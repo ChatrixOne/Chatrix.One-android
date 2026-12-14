@@ -19,6 +19,8 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -57,6 +59,13 @@ public final class Waveforms {
     private static final AtomicBoolean OLD_CACHE_REMOVED = new AtomicBoolean(false);
 
     private static final LruCache<String, float[]> MEMORY = new LruCache<>(256);
+
+    /**
+     * Files that could not be decoded, so they are not decoded again on every bind while the app
+     * runs (ultrareview 2026-11-27: one bad file kept the single decode thread busy). Tried once
+     * more after an app restart.
+     */
+    private static final Failures FAILED = new Failures(256);
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
@@ -86,30 +95,78 @@ public final class Waveforms {
             callback.onWaveform(cached);
             return;
         }
+        if (FAILED.contains(key)) {
+            callback.onWaveform(null);
+            return;
+        }
         EXECUTOR.execute(
                 () -> {
-                    float[] levels = MEMORY.get(key);
-                    if (levels == null) {
-                        levels = readDiskCache(cacheDir, key);
-                    }
-                    if (levels == null && file.exists()) {
-                        final Decoded decoded = decode(file);
-                        if (decoded != null) {
-                            levels = decoded.levels();
-                            if (decoded.finished()) { // a cut-short one is tried again next start
-                                writeDiskCache(cacheDir, key, levels);
-                            }
-                        }
-                    }
-                    if (levels != null) {
-                        MEMORY.put(key, levels);
-                    }
-                    final float[] result = levels;
+                    final float[] result = load(file, key, cacheDir, Waveforms::decode);
                     MAIN.post(() -> callback.onWaveform(result));
                 });
     }
 
-    private static String key(final File file) {
+    interface Decoder {
+        @Nullable
+        Decoded decode(File file);
+    }
+
+    /** Background part of {@link #get}: memory, disk cache, then the decoder (once per failure). */
+    @Nullable
+    static float[] load(
+            final File file, final String key, final File cacheDir, final Decoder decoder) {
+        float[] levels = MEMORY.get(key);
+        if (levels == null) {
+            levels = readDiskCache(cacheDir, key);
+        }
+        // a missing file may still be on its way: that is no failure
+        if (levels == null && !FAILED.contains(key) && file.exists()) {
+            final Decoded decoded = decoder.decode(file);
+            if (decoded != null) {
+                levels = decoded.levels();
+                if (decoded.finished()) { // a cut-short one is tried again next start
+                    writeDiskCache(cacheDir, key, levels);
+                }
+            } else {
+                FAILED.add(key);
+            }
+        }
+        if (levels != null) {
+            MEMORY.put(key, levels);
+        }
+        return levels;
+    }
+
+    /** At most {@code max} keys; the one looked at longest ago goes first. Thread-safe. */
+    static final class Failures {
+
+        private final LinkedHashMap<String, Boolean> keys;
+
+        Failures(final int max) {
+            this.keys =
+                    new LinkedHashMap<>(16, 0.75f, true) {
+                        @Override
+                        protected boolean removeEldestEntry(
+                                final Map.Entry<String, Boolean> eldest) {
+                            return size() > max;
+                        }
+                    };
+        }
+
+        synchronized boolean contains(final String key) {
+            return keys.get(key) != null;
+        }
+
+        synchronized void add(final String key) {
+            keys.put(key, Boolean.TRUE);
+        }
+
+        synchronized int size() {
+            return keys.size();
+        }
+    }
+
+    static String key(final File file) {
         return file.getAbsolutePath() + ':' + file.length() + ':' + file.lastModified();
     }
 
@@ -164,7 +221,7 @@ public final class Waveforms {
     }
 
     /** Peak level per bin; {@code finished} false if decoding stopped before the end. */
-    private record Decoded(float[] levels, boolean finished) {}
+    record Decoded(float[] levels, boolean finished) {}
 
     /**
      * Whether the decoder got through the whole file, so the waveform may be cached for good.

@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -56,5 +57,88 @@ public class WaveformsTest {
         Assert.assertTrue(
                 "decode reports finished()",
                 source.contains("return new Decoded(peaks, finished(outputDone, inputDone, outOfTime))"));
+    }
+
+    // --- a file that cannot be decoded is decoded once per app run (ultrareview 2026-11-27) ---
+
+    @Test
+    public void failuresAreRememberedUpToTheLimit() {
+        final Waveforms.Failures failures = new Waveforms.Failures(3);
+        Assert.assertFalse(failures.contains("a"));
+        failures.add("a");
+        failures.add("b");
+        failures.add("c");
+        Assert.assertTrue(failures.contains("a")); // looked at now: kept longer than b
+        failures.add("d");
+        Assert.assertEquals(3, failures.size());
+        Assert.assertFalse("looked at longest ago goes first", failures.contains("b"));
+        Assert.assertTrue(failures.contains("a"));
+        Assert.assertTrue(failures.contains("d"));
+        for (int i = 0; i < 10_000; ++i) {
+            failures.add("x" + i);
+        }
+        Assert.assertEquals(3, failures.size());
+    }
+
+    @Test
+    public void aFailedFileIsDecodedOnlyOnce() throws IOException {
+        final File dir = Files.createTempDirectory("wf").toFile();
+        final File audio = new File(dir, "bad.opus");
+        Files.write(audio.toPath(), new byte[] {1, 2, 3});
+        final AtomicInteger calls = new AtomicInteger();
+        final Waveforms.Decoder failing =
+                f -> {
+                    calls.incrementAndGet();
+                    return null;
+                };
+        final File cache = new File(dir, "cache");
+        for (int i = 0; i < 5; ++i) {
+            Assert.assertNull(Waveforms.load(audio, Waveforms.key(audio), cache, failing));
+        }
+        Assert.assertEquals(1, calls.get());
+        // the same path with other content (a finished download, a new file) gets a new try
+        Files.write(audio.toPath(), new byte[] {1, 2, 3, 4, 5});
+        Assert.assertNull(Waveforms.load(audio, Waveforms.key(audio), cache, failing));
+        Assert.assertEquals(2, calls.get());
+    }
+
+    @Test
+    public void aMissingFileIsNoFailure() throws IOException {
+        final File dir = Files.createTempDirectory("wf").toFile();
+        final File audio = new File(dir, "later.opus");
+        final String key = Waveforms.key(audio);
+        final AtomicInteger calls = new AtomicInteger();
+        final Waveforms.Decoder decoder =
+                f -> {
+                    calls.incrementAndGet();
+                    return new Waveforms.Decoded(new float[] {0.5f}, false);
+                };
+        final File cache = new File(dir, "cache");
+        Assert.assertNull(Waveforms.load(audio, key, cache, decoder));
+        Assert.assertEquals("nothing to decode yet", 0, calls.get());
+        Files.write(audio.toPath(), new byte[] {1});
+        // same key on purpose: only a remembered failure could stop this
+        Assert.assertNotNull(Waveforms.load(audio, key, cache, decoder));
+        Assert.assertEquals(1, calls.get());
+        Assert.assertNotNull("kept in memory", Waveforms.load(audio, key, cache, decoder));
+        Assert.assertEquals(1, calls.get());
+    }
+
+    @Test
+    public void rememberedFailuresSkipTheBackgroundThread() throws IOException {
+        final String source =
+                new String(
+                        Files.readAllBytes(
+                                new File(
+                                                System.getProperty("user.dir"),
+                                                "src/main/java/eu/siacs/conversations/ui/chatrix/Waveforms.java")
+                                        .toPath()),
+                        StandardCharsets.UTF_8);
+        final int get = source.indexOf("public static void get(");
+        final int check = source.indexOf("if (FAILED.contains(key)) {", get);
+        final int background = source.indexOf("final float[] result = load(", get);
+        Assert.assertTrue("get() answers a known failure at once", get >= 0 && check > get);
+        Assert.assertTrue("before the background thread", background > check);
+        Assert.assertTrue(source.contains("FAILED.add(key);"));
     }
 }
