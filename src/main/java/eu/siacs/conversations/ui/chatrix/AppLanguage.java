@@ -1,17 +1,28 @@
 package eu.siacs.conversations.ui.chatrix;
 
+import android.app.Activity;
+import android.app.Application;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.content.res.XmlResourceParser;
 import android.graphics.Color;
+import android.os.Build;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 import androidx.core.widget.TextViewCompat;
 import com.google.android.material.color.MaterialColors;
+import androidx.preference.PreferenceManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import eu.siacs.conversations.BuildConfig;
 import eu.siacs.conversations.Config;
 import eu.siacs.conversations.R;
 import java.text.Collator;
@@ -23,11 +34,22 @@ import java.util.Locale;
 import java.util.Map;
 import org.xmlpull.v1.XmlPullParser;
 
-/** Chatrix.One: in-app language choice from every translation the app ships. */
+/**
+ * Chatrix.One: in-app language choice from every translation the app ships.
+ *
+ * <p>Android 13 and newer keep a language per app and apply it everywhere. On Android 12 and
+ * older, AppCompat applies it to the screens only, and reads its own stored copy only when the
+ * first screen opens. So we keep our own copy ({@link #PREF_COPY}) and apply it to the app and the
+ * background service at start ({@link #wrap(Context)}): notifications, channel names and toasts
+ * then use the chosen language too.
+ */
 public final class AppLanguage {
 
     /** Follow the language of the phone or tablet. */
     public static final String DEVICE = "";
+
+    /** Our copy of the choice, read only on Android 12 and older; {@link #DEVICE} or a tag. */
+    static final String PREF_COPY = "chatrix_language_copy";
 
     private AppLanguage() {}
 
@@ -75,6 +97,7 @@ public final class AppLanguage {
     }
 
     public static void set(final Context context, final String tag) {
+        remember(PreferenceManager.getDefaultSharedPreferences(context), Build.VERSION.SDK_INT, tag);
         if (tag.equals(chosen(context))) {
             return;
         }
@@ -82,6 +105,130 @@ public final class AppLanguage {
                 tag.isEmpty()
                         ? LocaleListCompat.getEmptyLocaleList()
                         : LocaleListCompat.forLanguageTags(tag));
+    }
+
+    /** Android 13 (API 33) and newer apply the per-app language to the whole app themselves. */
+    static boolean androidKeepsIt(final int sdk) {
+        return sdk >= Build.VERSION_CODES.TIRAMISU;
+    }
+
+    /** Stores our copy of a choice made in the app (Android 12 and older only). */
+    static void remember(final SharedPreferences prefs, final int sdk, final String tag) {
+        if (!androidKeepsIt(sdk)) {
+            prefs.edit().putString(PREF_COPY, tag).apply();
+        }
+    }
+
+    /**
+     * The app's or the service's base context with the language chosen in the app, on Android 12
+     * and older; otherwise {@code base} itself. Hook in attachBaseContext of the Application and
+     * of XmppConnectionService. A change applies there from the next app start.
+     */
+    public static Context wrap(final Context base) {
+        if (androidKeepsIt(Build.VERSION.SDK_INT)) {
+            return base;
+        }
+        try {
+            return wrap(base, Build.VERSION.SDK_INT, available(base));
+        } catch (final RuntimeException e) {
+            if (BuildConfig.DEBUG) {
+                throw e;
+            }
+            Log.w(Config.LOGTAG, "could not apply the app language", e);
+            return base;
+        }
+    }
+
+    static Context wrap(final Context base, final int sdk, final List<String> available) {
+        if (androidKeepsIt(sdk)) {
+            return base;
+        }
+        // read without a type: a wrong type (restored or edited preferences) means no choice
+        final Object stored = PreferenceManager.getDefaultSharedPreferences(base).getAll().get(PREF_COPY);
+        final Locale locale = stored instanceof String tag ? usable(tag, available) : null;
+        return locale == null ? base : base.createConfigurationContext(override(locale));
+    }
+
+    /**
+     * Only the language: the other settings stay unset, so dark mode, font size and rotation keep
+     * following the phone (Android applies an override on top of every later change).
+     */
+    static Configuration override(final Locale locale) {
+        final Configuration config = new Configuration();
+        config.fontScale = 0f; // unset; Android 6 starts it at 1, which would pin the font size
+        config.setLocale(locale);
+        return config;
+    }
+
+    /** The locale for a stored tag, or null for the device language and for unknown values. */
+    @Nullable
+    static Locale usable(@Nullable final String tag, final List<String> available) {
+        if (tag == null || tag.isEmpty() || !available.contains(tag)) {
+            return null;
+        }
+        return Locale.forLanguageTag(tag);
+    }
+
+    /**
+     * For a language picked before our copy existed: once the first screen has opened, AppCompat
+     * has read its stored choice (on Android 12 and older it does so while attaching the screen),
+     * and we copy it. Hook in the Application's onCreate.
+     */
+    public static void copyOnFirstScreen(final Application app) {
+        if (androidKeepsIt(Build.VERSION.SDK_INT)) {
+            return;
+        }
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(app);
+        if (!prefs.contains(PREF_COPY)) {
+            app.registerActivityLifecycleCallbacks(new FirstScreen(app, prefs));
+        }
+    }
+
+    /** Copies a chosen language once; never overwrites a copy, never stores "no choice". */
+    static void copyOnce(final SharedPreferences prefs, final String chosen) {
+        if (!chosen.isEmpty() && !prefs.contains(PREF_COPY)) {
+            prefs.edit().putString(PREF_COPY, chosen).apply();
+        }
+    }
+
+    private static final class FirstScreen implements Application.ActivityLifecycleCallbacks {
+
+        private final Application app;
+        private final SharedPreferences prefs;
+
+        private FirstScreen(final Application app, final SharedPreferences prefs) {
+            this.app = app;
+            this.prefs = prefs;
+        }
+
+        @Override
+        public void onActivityCreated(
+                @NonNull final Activity activity, @Nullable final Bundle savedInstanceState) {
+            // other screens do not load AppCompat's stored choice
+            if (activity instanceof AppCompatActivity) {
+                app.unregisterActivityLifecycleCallbacks(this);
+                copyOnce(prefs, chosen(activity));
+            }
+        }
+
+        @Override
+        public void onActivityStarted(@NonNull final Activity activity) {}
+
+        @Override
+        public void onActivityResumed(@NonNull final Activity activity) {}
+
+        @Override
+        public void onActivityPaused(@NonNull final Activity activity) {}
+
+        @Override
+        public void onActivityStopped(@NonNull final Activity activity) {}
+
+        @Override
+        public void onActivitySaveInstanceState(
+                @NonNull final Activity activity, @NonNull final Bundle outState) {}
+
+        @Override
+        public void onActivityDestroyed(@NonNull final Activity activity) {}
     }
 
     /** Values for a list: {@link #DEVICE} first, then all languages sorted by their own name. */

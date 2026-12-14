@@ -1065,6 +1065,11 @@ public class XmppConnectionService extends Service {
                 MoreExecutors.directExecutor());
     }
 
+    @Override
+    protected void attachBaseContext(final Context base) {
+        super.attachBaseContext(eu.siacs.conversations.ui.chatrix.AppLanguage.wrap(base)); // Chatrix.One
+    }
+
     @SuppressLint("TrulyRandom")
     @Override
     public void onCreate() {

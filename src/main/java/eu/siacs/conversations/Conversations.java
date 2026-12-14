@@ -89,6 +89,11 @@ public class Conversations extends Application {
             });
 
     @Override
+    protected void attachBaseContext(final Context base) {
+        super.attachBaseContext(eu.siacs.conversations.ui.chatrix.AppLanguage.wrap(base)); // Chatrix.One
+    }
+
+    @Override
     public void onCreate() {
         super.onCreate();
         installSecurityProvider();
@@ -98,6 +103,7 @@ public class Conversations extends Application {
         SettingsUtils.applyThemeSettings(this);
         eu.siacs.conversations.ui.chatrix.UpdateCheckWorker.schedule(this); // Chatrix.One
         eu.siacs.conversations.ui.chatrix.ChatBackground.sweepLater(this); // Chatrix.One
+        eu.siacs.conversations.ui.chatrix.AppLanguage.copyOnFirstScreen(this); // Chatrix.One
     }
 
     private static void installSecurityProvider() {
