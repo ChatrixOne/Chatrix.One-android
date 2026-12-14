@@ -21,6 +21,7 @@ import eu.siacs.conversations.entities.Message;
 import eu.siacs.conversations.entities.Transferable;
 import eu.siacs.conversations.utils.MessageUtils;
 import im.conversations.android.xmpp.model.reactions.Restrictions;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -163,11 +164,89 @@ public final class QuickActions {
         return reactionConditions(m) && Restrictions.reactionsPerUserRemaining(m);
     }
 
-    /** The quick reaction toggles: adding needs room under the group's limit, removing never. */
+    /**
+     * The quick reaction toggles: adding needs room under the group's limit and an emoji the group
+     * allows; removing our own reaction needs neither.
+     */
     public static boolean canToggle(final Message m, final String emoji) {
-        return canReact(m)
-                || (reactionConditions(m)
-                        && m.getAggregatedReactions().ourReactions.contains(emoji));
+        return canToggle(
+                reactionConditions(m),
+                m.getAggregatedReactions().ourReactions.contains(emoji),
+                Restrictions.reactionsPerUserRemaining(m),
+                isAllowedEmoji(allowedEmojis(m), emoji));
+    }
+
+    static boolean canToggle(
+            final boolean conditions,
+            final boolean ours,
+            final boolean roomForMore,
+            final boolean allowed) {
+        return conditions && (ours || (roomForMore && allowed));
+    }
+
+    /** Longest list entry we show: emojis with skin tones or joined parts fit, junk does not. */
+    static final int MAX_EMOJI_CHARS = 16;
+
+    /** Upstream's AddReactionDialog: a list this short is the whole choice (no "more"). */
+    static final int CLOSED_CHOICE_MAX = 6;
+
+    /**
+     * The emojis a group allows for reactions, as its server announces them; null in one-to-one
+     * chats and when any emoji may be used. An empty list counts as "any" here, as in upstream's
+     * AddReactionDialog (upstream's sending refuses everything then and says so).
+     */
+    @Nullable
+    public static Collection<String> allowedEmojis(final Message m) {
+        if (m == null
+                || !(m.getConversation() instanceof Conversation c)
+                || c.getMode() != Conversational.MODE_MULTI) {
+            return null;
+        }
+        final Collection<String> list = c.getMucOptions().getReactionsRestrictions().allowList();
+        return list == null || list.isEmpty() ? null : list;
+    }
+
+    static boolean isAllowedEmoji(@Nullable final Collection<String> allowed, final String emoji) {
+        return allowed == null || allowed.contains(emoji);
+    }
+
+    /** No "more" and no keyboard: the group's short list is all there is to pick from. */
+    public static boolean closedChoice(@Nullable final Collection<String> allowed) {
+        return allowed != null && allowed.size() <= CLOSED_CHOICE_MAX;
+    }
+
+    /**
+     * The emoji row of the message menu: ours where the group allows them, then the group's own
+     * emojis, at most as many as ours. List entries come from a server: empty, null or long ones
+     * are skipped, and at most a few hundred are looked at.
+     */
+    public static List<String> rowEmojis(@Nullable final Collection<String> allowed) {
+        if (allowed == null) {
+            return MENU_EMOJIS;
+        }
+        final LinkedHashSet<String> usable = new LinkedHashSet<>();
+        int looked = 0;
+        for (final String emoji : allowed) {
+            if (++looked > 500) {
+                break;
+            }
+            if (emoji != null && !emoji.isEmpty() && emoji.length() <= MAX_EMOJI_CHARS) {
+                usable.add(emoji);
+            }
+        }
+        final LinkedHashSet<String> row = new LinkedHashSet<>();
+        for (final String emoji : MENU_EMOJIS) {
+            if (usable.contains(emoji)) {
+                row.add(emoji);
+            }
+        }
+        for (final String emoji : usable) {
+            if (row.size() >= MENU_EMOJIS.size()) {
+                break;
+            }
+            row.add(emoji);
+        }
+        return new ArrayList<>(row);
     }
 
     /** Same conditions as "Correct message" in the context menu: our own, correctable message. */

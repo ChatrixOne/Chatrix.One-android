@@ -14,6 +14,7 @@ import android.widget.TextView;
 import com.google.android.material.color.MaterialColors;
 import eu.siacs.conversations.R;
 import eu.siacs.conversations.entities.Message;
+import java.util.Collection;
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -32,6 +33,8 @@ public final class ReactionHeader {
         final int accent =
                 MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, 0xff00a87a);
         final Set<String> ours = message.getAggregatedReactions().ourReactions;
+        // a group may allow only some emojis: offer those, as upstream's AddReactionDialog does
+        final Collection<String> allowed = QuickActions.allowedEmojis(message);
 
         final LinearLayout header = new LinearLayout(context);
         header.setOrientation(LinearLayout.VERTICAL);
@@ -47,7 +50,7 @@ public final class ReactionHeader {
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        for (final String emoji : QuickActions.MENU_EMOJIS) {
+        for (final String emoji : QuickActions.rowEmojis(allowed)) {
             final TextView tv = new TextView(context);
             tv.setText(emoji);
             tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
@@ -63,6 +66,9 @@ public final class ReactionHeader {
         }
 
         // second line: same "more" + "keyboard" buttons as the Add reaction dialog
+        if (QuickActions.closedChoice(allowed)) {
+            return header;
+        }
         final View actions =
                 LayoutInflater.from(context).inflate(R.layout.chatrix_reaction_actions, header, false);
         actions.findViewById(R.id.chatrix_more_reactions).setOnClickListener(v -> onMore.run());
