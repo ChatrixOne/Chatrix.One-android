@@ -169,8 +169,11 @@ public final class QuickActions {
      * allows; removing our own reaction needs neither.
      */
     public static boolean canToggle(final Message m, final String emoji) {
+        if (!reactionConditions(m)) { // also covers a missing message
+            return false;
+        }
         return canToggle(
-                reactionConditions(m),
+                true,
                 m.getAggregatedReactions().ourReactions.contains(emoji),
                 Restrictions.reactionsPerUserRemaining(m),
                 isAllowedEmoji(allowedEmojis(m), emoji));

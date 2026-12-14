@@ -1,5 +1,6 @@
 package eu.siacs.conversations.ui.chatrix;
 
+import eu.siacs.conversations.entities.Message;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -104,6 +105,13 @@ public class GroupEmojiListTest {
         Assert.assertFalse("group limit", QuickActions.canToggle(true, false, false, true));
         Assert.assertTrue("take back", QuickActions.canToggle(true, true, false, false));
         Assert.assertFalse("no reactions here", QuickActions.canToggle(false, true, true, true));
+    }
+
+    @Test
+    public void noMessageNoQuickReaction() {
+        // CI 49338034429: the group check read a missing message before checking it
+        Assert.assertFalse(QuickActions.canToggle((Message) null, "👍"));
+        Assert.assertNull(QuickActions.allowedEmojis(null));
     }
 
     @Test
