@@ -3275,48 +3275,23 @@ public class ConversationFragment extends XmppFragment
 
     private void setTextInputColors() {
         // Chatrix.One: input is always a white/dark card with ink text and a green cursor
-        if (getActivity() != null) {
-            final var ink =
-                    MaterialColors.getColor(
-                            this.binding.textInput,
-                            com.google.android.material.R.attr.colorOnSurface);
-            final var mute =
-                    MaterialColors.getColor(
-                            this.binding.textInput,
-                            com.google.android.material.R.attr.colorOnSurfaceVariant);
-            this.binding.textInput.setTextColor(ink);
-            this.binding.textInputHint.setTextColor(mute);
-            this.binding.textInput.setHintTextColor(mute);
-            this.binding.attachButton.setIconTint(ColorStateList.valueOf(mute));
-            this.binding.inputLayout.setBackgroundTintList(null);
-            setTextCursorDrawable(this.binding.textInput, R.drawable.cursor_chatrix);
+        // (replaces upstream's colours that follow "Colorful chat bubbles"); no screen, no styling
+        if (getActivity() == null) {
             return;
         }
-        final var colorfulChatBubbles = this.inputSettings.colorfulChatBubbles();
-        final var bubbleColor =
-                colorfulChatBubbles
-                        ? MessageAdapter.BubbleColor.TERTIARY
-                        : MessageAdapter.BubbleColor.SURFACE_HIGH;
-        this.binding.textInput.setTextColor(
-                MessageAdapter.bubbleToOnSurfaceColor(this.binding.textInput, bubbleColor));
-        this.binding.textInputHint.setTextColor(
-                MessageAdapter.bubbleToOnSurfaceColor(this.binding.textInputHint, bubbleColor));
-        this.binding.attachButton.setIconTint(
-                MessageAdapter.bubbleToOnSurfaceColorStateList(
-                        this.binding.attachButton, bubbleColor));
-        MessageAdapter.setBackgroundTint(this.binding.inputLayout, bubbleColor);
-        if (bubbleColor == MessageAdapter.BubbleColor.TERTIARY) {
-            final var color =
-                    ContextCompat.getColorStateList(
-                            requireContext(), R.color.hint_on_tertiary_container);
-            this.binding.textInput.setHintTextColor(color);
-            setTextCursorDrawable(this.binding.textInput, R.drawable.cursor_on_tertiary_container);
-        } else {
-            final var color =
-                    ContextCompat.getColorStateList(requireContext(), R.color.hint_on_surface);
-            this.binding.textInput.setHintTextColor(color);
-            setTextCursorDrawable(this.binding.textInput, R.drawable.cursor_on_surface);
-        }
+        final var ink =
+                MaterialColors.getColor(
+                        this.binding.textInput, com.google.android.material.R.attr.colorOnSurface);
+        final var mute =
+                MaterialColors.getColor(
+                        this.binding.textInput,
+                        com.google.android.material.R.attr.colorOnSurfaceVariant);
+        this.binding.textInput.setTextColor(ink);
+        this.binding.textInputHint.setTextColor(mute);
+        this.binding.textInput.setHintTextColor(mute);
+        this.binding.attachButton.setIconTint(ColorStateList.valueOf(mute));
+        this.binding.inputLayout.setBackgroundTintList(null);
+        setTextCursorDrawable(this.binding.textInput, R.drawable.cursor_chatrix);
     }
 
     private static void setTextCursorDrawable(
