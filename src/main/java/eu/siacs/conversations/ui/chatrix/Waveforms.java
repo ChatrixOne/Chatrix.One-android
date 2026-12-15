@@ -4,6 +4,7 @@ import android.content.Context;
 import android.media.MediaCodec;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -71,8 +72,25 @@ public final class Waveforms {
 
     private Waveforms() {}
 
+    /**
+     * Whether waveforms are decoded on this Android version. Not below Android 7 (audit
+     * 2026-12-15, S6-2): there MediaExtractor parses inside the app's own process, and a received
+     * WAV that claims 0 channels crashed the app natively (divide by zero in Android 6's WAV
+     * parser; tested on the emulator), again every time the chat was shown. Android 6's in-process
+     * media parsers also had the 2015 "Stagefright" bugs, so untrusted files stay away from them in
+     * every format. From Android 7 the parsing runs in a separate system process (Android 9 and 17
+     * handled the same file). Below that, voice messages show flat bars.
+     */
+    static boolean decodes(final int sdk) {
+        return sdk >= Build.VERSION_CODES.N;
+    }
+
     /** Calls back on the main thread; immediately if already known. Null if not decodable. */
     public static void get(final Context context, final File file, final Callback callback) {
+        if (!decodes(Build.VERSION.SDK_INT)) {
+            callback.onWaveform(null); // flat bars, see decodes()
+            return;
+        }
         final File cacheDir = new File(context.getCacheDir(), CACHE_DIR);
         if (OLD_CACHE_REMOVED.compareAndSet(false, true)) {
             final File old = new File(context.getCacheDir(), "chatrix_waveforms");

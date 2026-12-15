@@ -1,5 +1,6 @@
 package eu.siacs.conversations.ui.chatrix;
 
+import android.os.Build;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -9,6 +10,8 @@ import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.annotation.ConscryptMode;
 
 /**
@@ -140,5 +143,59 @@ public class WaveformsTest {
         Assert.assertTrue("get() answers a known failure at once", get >= 0 && check > get);
         Assert.assertTrue("before the background thread", background > check);
         Assert.assertTrue(source.contains("FAILED.add(key);"));
+    }
+
+    // Audit 2026-12-15, S6-2: a received WAV with 0 channels crashed Android 6 natively
+    // inside MediaExtractor. Below Android 7 nothing is decoded (flat bars).
+    @Test
+    public void noWaveformsBeforeAndroid7() {
+        Assert.assertFalse("Android 6", Waveforms.decodes(Build.VERSION_CODES.M));
+        Assert.assertTrue("Android 7", Waveforms.decodes(Build.VERSION_CODES.N));
+        Assert.assertTrue("Android 17", Waveforms.decodes(37));
+    }
+
+    @Test
+    public void android6AnswersAtOnceWithoutDecoding() throws IOException {
+        // Robolectric 4.18 has no Android 6 runtime: pretend the version for this test only
+        final int realSdk = Build.VERSION.SDK_INT;
+        ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", Build.VERSION_CODES.M);
+        try {
+            android6Check();
+        } finally {
+            ReflectionHelpers.setStaticField(Build.VERSION.class, "SDK_INT", realSdk);
+        }
+    }
+
+    private static void android6Check() throws IOException {
+        final File audio = File.createTempFile("voice", ".wav");
+        Files.write(audio.toPath(), "RIFF....WAVEfmt hostile".getBytes(StandardCharsets.US_ASCII));
+        final AtomicInteger calls = new AtomicInteger();
+        final float[][] result = {{1f}};
+        Waveforms.get(
+                RuntimeEnvironment.getApplication(),
+                audio,
+                levels -> {
+                    calls.incrementAndGet();
+                    result[0] = levels;
+                });
+        // answered before get() returned: nothing went to the decoder thread
+        Assert.assertEquals(1, calls.get());
+        Assert.assertNull(result[0]);
+    }
+
+    @Test
+    public void theVersionCheckComesFirst() throws IOException {
+        final String source =
+                new String(
+                        Files.readAllBytes(
+                                new File(
+                                                "src/main/java/eu/siacs/conversations/ui/chatrix/Waveforms.java")
+                                        .toPath()),
+                        StandardCharsets.UTF_8);
+        final int get = source.indexOf("public static void get(");
+        final int check = source.indexOf("if (!decodes(Build.VERSION.SDK_INT))", get);
+        Assert.assertTrue("get() checks the Android version", get >= 0 && check > get);
+        Assert.assertTrue("before the cache", check < source.indexOf("MEMORY.get(key)", get));
+        Assert.assertTrue("before any background work", check < source.indexOf("EXECUTOR.execute(", get));
     }
 }
