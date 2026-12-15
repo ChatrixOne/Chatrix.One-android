@@ -4,6 +4,7 @@ import android.util.Log;
 import com.google.common.base.Strings;
 import com.google.common.collect.Collections2;
 import com.google.common.collect.ImmutableSet;
+import eu.siacs.conversations.BuildConfig;
 import eu.siacs.conversations.Config;
 import eu.siacs.conversations.entities.Conversation;
 import eu.siacs.conversations.entities.Conversational;
@@ -65,12 +66,7 @@ public class ReactionManager extends AbstractManager {
                 if (message != null) {
                     // Chatrix.One: remember what this occupant had before, to notify on new ones
                     final var previous =
-                            ImmutableSet.copyOf(
-                                    Collections2.transform(
-                                            Collections2.filter(
-                                                    message.getReactions(),
-                                                    r -> occupantId.equals(r.occupantId)),
-                                            r -> r.reaction));
+                            chatrixPrevious(message, r -> occupantId.equals(r.occupantId));
                     final var combinedReactions =
                             Reaction.withOccupantId(
                                     message.getReactions(),
@@ -149,12 +145,8 @@ public class ReactionManager extends AbstractManager {
             // Chatrix.One: remember what this sender had before, to notify on new ones
             final var fromBare = reactionFrom.asBareJid();
             final var previous =
-                    ImmutableSet.copyOf(
-                            Collections2.transform(
-                                    Collections2.filter(
-                                            message.getReactions(),
-                                            r -> fromBare.equals(r.from.asBareJid())),
-                                    r -> r.reaction));
+                    chatrixPrevious(
+                            message, r -> r.from != null && fromBare.equals(r.from.asBareJid()));
             final var combinedReactions =
                     Reaction.withFrom(
                             message.getReactions(),
@@ -188,18 +180,47 @@ public class ReactionManager extends AbstractManager {
             final String from,
             final Collection<String> previous,
             final Collection<String> current) {
-        if (message.getStatus() == Message.STATUS_RECEIVED) {
-            return;
+        try {
+            if (message.getStatus() == Message.STATUS_RECEIVED) {
+                return;
+            }
+            if (query != null && !query.isCatchup()) {
+                return;
+            }
+            final var added =
+                    ImmutableSet.copyOf(Collections2.filter(current, r -> !previous.contains(r)));
+            if (added.isEmpty()) {
+                return;
+            }
+            this.service.getNotificationService().pushReaction(message, senderKey, from, added);
+        } catch (final RuntimeException e) {
+            chatrixFailed("reaction notification", e);
         }
-        if (query != null && !query.isCatchup()) {
-            return;
+    }
+
+    // Chatrix.One: what this sender had before (for chatrixNotify). Runs inside upstream's
+    // reaction handling, before the new reactions are stored: a bug here must never stop that.
+    private static Collection<String> chatrixPrevious(
+            final Message message, final com.google.common.base.Predicate<Reaction> bySender) {
+        try {
+            return ImmutableSet.copyOf(
+                    Collections2.transform(
+                            Collections2.filter(message.getReactions(), bySender),
+                            r -> r.reaction));
+        } catch (final RuntimeException e) {
+            chatrixFailed("previous reactions", e);
+            return ImmutableSet.of(); // worst case: "new" again, NotificationService dedupes
         }
-        final var added =
-                ImmutableSet.copyOf(Collections2.filter(current, r -> !previous.contains(r)));
-        if (added.isEmpty()) {
-            return;
+    }
+
+    // Chatrix.One (audit 2026-12-15, S6-3): our code runs inside upstream's processing of every
+    // incoming reaction; an exception there crashed the app. Release builds log and go on, debug
+    // builds still crash so our own bugs stay visible.
+    private static void chatrixFailed(final String what, final RuntimeException e) {
+        if (BuildConfig.DEBUG) {
+            throw e;
         }
-        this.service.getNotificationService().pushReaction(message, senderKey, from, added);
+        Log.w(Config.LOGTAG, "chatrix: " + what + " failed, reaction handled without it", e);
     }
 
     public boolean sendReactions(final Message message, final Collection<String> reactions) {
