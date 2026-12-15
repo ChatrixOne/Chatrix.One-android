@@ -28,7 +28,6 @@ import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.io.ByteStreams;
-import eu.siacs.conversations.AppSettings;
 import eu.siacs.conversations.BuildConfig;
 import eu.siacs.conversations.Config;
 import eu.siacs.conversations.R;
@@ -122,7 +121,7 @@ public class UpdateCheckWorker extends Worker {
         if (BuildConfig.CHATRIX_UPDATE_URL == null
                 || !prefs.getBoolean(PREF_KEY, true)
                 || installedFromStore(context)
-                || new AppSettings(context).isUseTor()) {
+                || TorUse.inUse(context)) { // also an .onion account, not only the setting
             return Result.success();
         }
         try {

@@ -383,10 +383,13 @@ public class LinkPreviewRulesTest {
                         "nowMillis + LinkPreviewRules.networkWaitMillis(failures), failures"));
         Assert.assertTrue("a bounded read", network.contains("text.length() <= 64"));
         final String get = part(source, "private static void get(");
+        // line breaks ignored; since audit S3c-1 Tor in use (TorUse) also means no fetch
         Assert.assertTrue(
-                "offline: no fetch",
-                get.contains(
-                        "online(context) ? fetchAndStore(cacheDir, url, generation) : NOT_YET;"));
+                "offline or Tor: no fetch",
+                get.replaceAll("\\s+", " ")
+                        .contains(
+                                "online(context) && !TorUse.inUse(context) ? fetchAndStore(cacheDir,"
+                                        + " url, generation) : NOT_YET;"));
         Assert.assertEquals(1, source.split("fetchAndStore\\(cacheDir", -1).length - 1);
         Assert.assertTrue(
                 part(source, "private static boolean online(")

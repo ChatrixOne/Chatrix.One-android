@@ -397,8 +397,12 @@ public final class LinkPreviews {
         EXECUTOR.execute(() -> {
             Preview preview = readDisk(cacheDir, url);
             if (preview == null) {
-                // offline: no fetch, and nothing counts as failed; cached previews still show
-                preview = online(context) ? fetchAndStore(cacheDir, url, generation) : NOT_YET;
+                // offline, or Tor in use (also an .onion account, TorUse): no fetch, and nothing
+                // counts as failed; cached previews still show
+                preview =
+                        online(context) && !TorUse.inUse(context)
+                                ? fetchAndStore(cacheDir, url, generation)
+                                : NOT_YET;
             }
             if (preview != null && preview != NOT_YET && generation == GENERATION.get()) {
                 MEMORY.put(url, preview);
