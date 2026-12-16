@@ -916,7 +916,10 @@ public class NotificationService {
         final String name = Strings.isNullOrEmpty(from) ? conversation.getName().toString() : from;
         final CharSequence line =
                 mXmppConnectionService.getString(
-                        R.string.chatrix_reacted_to, name, Joiner.on(' ').join(added), preview);
+                        R.string.chatrix_reacted_to,
+                        name,
+                        eu.siacs.conversations.ui.chatrix.ReactionEmojis.shown(added),
+                        preview);
         synchronized (reactionLines) {
             final var list =
                     reactionLines.computeIfAbsent(conversation.getUuid(), k -> new ArrayList<>());
