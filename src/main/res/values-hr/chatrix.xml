@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Pregled poveznica</string>
     <string name="chatrix_pref_link_previews_summary">Prikaži naslov i sliku za poveznice od vaših kontakata. Za to aplikacija otvara poveznicu, pa web-mjesto može vidjeti vašu IP adresu i kada otvarate razgovor. Isključeno kad je Tor uključen.</string>
     <string name="chatrix_voice_speed">Brzina reprodukcije</string>
+    <string name="chatrix_reactions_show_all">Prikaži sve reakcije</string>
+    <string name="chatrix_reactions_show_fewer">Prikaži manje reakcija</string>
 </resources>

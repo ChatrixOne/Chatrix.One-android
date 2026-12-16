@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Aperçus des liens</string>
     <string name="chatrix_pref_link_previews_summary">Afficher un titre et une image pour les liens de vos contacts. Pour les obtenir, l’application ouvre le lien, donc le site peut voir votre adresse IP et le moment où vous ouvrez la discussion. Désactivé quand Tor est activé.</string>
     <string name="chatrix_voice_speed">Vitesse de lecture</string>
+    <string name="chatrix_reactions_show_all">Afficher toutes les réactions</string>
+    <string name="chatrix_reactions_show_fewer">Afficher moins de réactions</string>
 </resources>

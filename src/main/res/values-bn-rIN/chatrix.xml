@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">লিংক প্রিভিউ</string>
     <string name="chatrix_pref_link_previews_summary">আপনার পরিচিতিদের পাঠানো লিংকের জন্য শিরোনাম ও ছবি দেখান। এর জন্য অ্যাপটি লিংকটি খোলে, তাই ওয়েবসাইট আপনার IP ঠিকানা এবং আপনি কখন চ্যাটটি খোলেন তা দেখতে পারে। Tor চালু থাকলে বন্ধ।</string>
     <string name="chatrix_voice_speed">চালানোর গতি</string>
+    <string name="chatrix_reactions_show_all">সব প্রতিক্রিয়া দেখান</string>
+    <string name="chatrix_reactions_show_fewer">কম প্রতিক্রিয়া দেখান</string>
 </resources>

@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">連結預覽</string>
     <string name="chatrix_pref_link_previews_summary">為聯絡人傳來的連結顯示標題與圖片。為此應用程式會開啟該連結，因此網站可以看到你的 IP 位址以及你開啟聊天的時間。開啟 Tor 時關閉。</string>
     <string name="chatrix_voice_speed">播放速度</string>
+    <string name="chatrix_reactions_show_all">顯示所有回應</string>
+    <string name="chatrix_reactions_show_fewer">顯示較少回應</string>
 </resources>

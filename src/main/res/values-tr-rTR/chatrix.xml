@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Bağlantı önizlemeleri</string>
     <string name="chatrix_pref_link_previews_summary">Kişilerinizden gelen bağlantılar için bir başlık ve resim göster. Bunun için uygulama bağlantıyı açar, bu yüzden web sitesi IP adresinizi ve sohbeti ne zaman açtığınızı görebilir. Tor açıkken kapalıdır.</string>
     <string name="chatrix_voice_speed">Oynatma hızı</string>
+    <string name="chatrix_reactions_show_all">Tüm tepkileri göster</string>
+    <string name="chatrix_reactions_show_fewer">Daha az tepki göster</string>
 </resources>

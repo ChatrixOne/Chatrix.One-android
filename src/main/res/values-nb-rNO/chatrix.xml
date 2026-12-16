@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Forhåndsvisning av lenker</string>
     <string name="chatrix_pref_link_previews_summary">Vis en tittel og et bilde for lenker fra kontaktene dine. For å hente dem åpner appen lenken, så nettstedet kan se IP-adressen din og når du åpner chatten. Av når Tor er på.</string>
     <string name="chatrix_voice_speed">Avspillingshastighet</string>
+    <string name="chatrix_reactions_show_all">Vis alle reaksjoner</string>
+    <string name="chatrix_reactions_show_fewer">Vis færre reaksjoner</string>
 </resources>

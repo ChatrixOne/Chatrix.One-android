@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Преглед на връзки</string>
     <string name="chatrix_pref_link_previews_summary">Показва заглавие и снимка за връзки от Вашите контакти. За целта приложението отваря връзката, така че сайтът може да види Вашия IP адрес и кога отваряте разговора. Изключено, когато Tor е включен.</string>
     <string name="chatrix_voice_speed">Скорост на възпроизвеждане</string>
+    <string name="chatrix_reactions_show_all">Покажи всички реакции</string>
+    <string name="chatrix_reactions_show_fewer">Покажи по-малко реакции</string>
 </resources>

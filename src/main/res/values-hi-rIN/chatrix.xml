@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">लिंक पूर्वावलोकन</string>
     <string name="chatrix_pref_link_previews_summary">आपके संपर्कों के लिंक के लिए शीर्षक और चित्र दिखाएँ। इसके लिए ऐप लिंक खोलता है, इसलिए वेबसाइट आपका IP पता और यह देख सकती है कि आप चैट कब खोलते हैं। Tor चालू होने पर बंद।</string>
     <string name="chatrix_voice_speed">चलाने की गति</string>
+    <string name="chatrix_reactions_show_all">सभी प्रतिक्रियाएँ दिखाएँ</string>
+    <string name="chatrix_reactions_show_fewer">कम प्रतिक्रियाएँ दिखाएँ</string>
 </resources>

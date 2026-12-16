@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Esteken aurrebista</string>
     <string name="chatrix_pref_link_previews_summary">Erakutsi izenburu bat eta irudi bat zure kontaktuen esteketarako. Horretarako aplikazioak esteka irekitzen du, beraz webguneak zure IP helbidea ikus dezake, baita txata noiz irekitzen duzun ere. Desaktibatuta Tor aktibatuta dagoenean.</string>
     <string name="chatrix_voice_speed">Erreprodukzio-abiadura</string>
+    <string name="chatrix_reactions_show_all">Erakutsi erreakzio guztiak</string>
+    <string name="chatrix_reactions_show_fewer">Erakutsi erreakzio gutxiago</string>
 </resources>

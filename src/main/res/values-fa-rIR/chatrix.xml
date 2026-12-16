@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">پیش‌نمایش پیوندها</string>
     <string name="chatrix_pref_link_previews_summary">برای پیوندهایی که مخاطبانتان می‌فرستند، عنوان و تصویر نشان داده شود. برای این کار برنامه پیوند را باز می‌کند، پس وب‌سایت می‌تواند نشانی IP شما و زمان باز کردن گفتگو را ببیند. وقتی Tor روشن است خاموش است.</string>
     <string name="chatrix_voice_speed">سرعت پخش</string>
+    <string name="chatrix_reactions_show_all">نمایش همه واکنش‌ها</string>
+    <string name="chatrix_reactions_show_fewer">نمایش واکنش‌های کمتر</string>
 </resources>

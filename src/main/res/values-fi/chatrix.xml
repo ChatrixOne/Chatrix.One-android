@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Linkkien esikatselu</string>
     <string name="chatrix_pref_link_previews_summary">Näytä otsikko ja kuva yhteystietojesi lähettämille linkeille. Niitä varten sovellus avaa linkin, joten sivusto voi nähdä IP-osoitteesi ja sen, milloin avaat keskustelun. Pois päältä, kun Tor on käytössä.</string>
     <string name="chatrix_voice_speed">Toistonopeus</string>
+    <string name="chatrix_reactions_show_all">Näytä kaikki reaktiot</string>
+    <string name="chatrix_reactions_show_fewer">Näytä vähemmän reaktioita</string>
 </resources>

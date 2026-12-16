@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Преглед линкова</string>
     <string name="chatrix_pref_link_previews_summary">Прикажи наслов и слику за линкове од ваших контаката. За то апликација отвара линк, па сајт може да види вашу IP адресу и када отварате разговор. Искључено када је Tor укључен.</string>
     <string name="chatrix_voice_speed">Брзина репродукције</string>
+    <string name="chatrix_reactions_show_all">Прикажи све реакције</string>
+    <string name="chatrix_reactions_show_fewer">Прикажи мање реакција</string>
 </resources>

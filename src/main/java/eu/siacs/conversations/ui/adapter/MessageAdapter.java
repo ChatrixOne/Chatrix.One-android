@@ -1078,6 +1078,9 @@ public class MessageAdapter extends ArrayAdapter<Message> {
                     reactions -> sendReactions(message, reactions),
                     emoji -> showDetailedReaction(message, emoji));
         }
+        // Chatrix.One: one row of reactions, then "+N"
+        eu.siacs.conversations.ui.chatrix.ReactionRow.apply(
+                viewHolder.reactions(), message.getUuid(), message.getAggregatedReactions());
 
         displayStatus(viewHolder, message, bubbleColor);
         return viewHolder.root();

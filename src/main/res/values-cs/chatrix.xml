@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Náhledy odkazů</string>
     <string name="chatrix_pref_link_previews_summary">Zobrazit název a obrázek u odkazů od vašich kontaktů. Aplikace k tomu odkaz otevře, takže web může vidět vaši IP adresu a kdy otevřete chat. Vypnuto, když je zapnutý Tor.</string>
     <string name="chatrix_voice_speed">Rychlost přehrávání</string>
+    <string name="chatrix_reactions_show_all">Zobrazit všechny reakce</string>
+    <string name="chatrix_reactions_show_fewer">Zobrazit méně reakcí</string>
 </resources>

@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Pré-visualização de ligações</string>
     <string name="chatrix_pref_link_previews_summary">Mostrar um título e uma imagem para ligações dos seus contactos. Para os obter, a aplicação abre a ligação, por isso o site pode ver o seu endereço IP e quando abre a conversa. Desligado quando o Tor está ligado.</string>
     <string name="chatrix_voice_speed">Velocidade de reprodução</string>
+    <string name="chatrix_reactions_show_all">Mostrar todas as reações</string>
+    <string name="chatrix_reactions_show_fewer">Mostrar menos reações</string>
 </resources>

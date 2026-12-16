@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Podglōnd linkōw</string>
     <string name="chatrix_pref_link_previews_summary">Pokazuj tytuł i ôbrazek dlŏ linkōw ôd twojich kōntaktōw. Coby je dostać, aplikacyjŏ ôtwiyrŏ link, tōż strōna może ôbejrzeć twōj adres IP i kej ôtwiyrŏsz czat. Wyłōnczōne, kej Tor je załōnczōny.</string>
     <string name="chatrix_voice_speed">Gibkość grania</string>
+    <string name="chatrix_reactions_show_all">Pokŏż wszyjske reakcyje</string>
+    <string name="chatrix_reactions_show_fewer">Pokŏż mynij reakcyji</string>
 </resources>

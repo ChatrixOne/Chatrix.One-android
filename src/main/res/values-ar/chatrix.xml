@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">معاينة الروابط</string>
     <string name="chatrix_pref_link_previews_summary">إظهار عنوان وصورة للروابط الواردة من جهات اتصالك. للحصول عليهما يفتح التطبيق الرابط، لذا يمكن للموقع رؤية عنوان IP الخاص بك ووقت فتحك للمحادثة. متوقف عند تشغيل Tor.</string>
     <string name="chatrix_voice_speed">سرعة التشغيل</string>
+    <string name="chatrix_reactions_show_all">عرض كل التفاعلات</string>
+    <string name="chatrix_reactions_show_fewer">عرض تفاعلات أقل</string>
 </resources>

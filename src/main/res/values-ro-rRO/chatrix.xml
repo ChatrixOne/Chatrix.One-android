@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Previzualizare linkuri</string>
     <string name="chatrix_pref_link_previews_summary">Afișează un titlu și o imagine pentru linkurile de la contactele dumneavoastră. Pentru asta, aplicația deschide linkul, deci site-ul vă poate vedea adresa IP și momentul în care deschideți conversația. Dezactivat când Tor este pornit.</string>
     <string name="chatrix_voice_speed">Viteza de redare</string>
+    <string name="chatrix_reactions_show_all">Afișează toate reacțiile</string>
+    <string name="chatrix_reactions_show_fewer">Afișează mai puține reacții</string>
 </resources>

@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Попередній перегляд посилань</string>
     <string name="chatrix_pref_link_previews_summary">Показувати заголовок і зображення для посилань від ваших контактів. Для цього застосунок відкриває посилання, тож сайт може побачити вашу IP-адресу і те, коли ви відкриваєте чат. Вимкнено, коли ввімкнено Tor.</string>
     <string name="chatrix_voice_speed">Швидкість відтворення</string>
+    <string name="chatrix_reactions_show_all">Показати всі реакції</string>
+    <string name="chatrix_reactions_show_fewer">Показати менше реакцій</string>
 </resources>

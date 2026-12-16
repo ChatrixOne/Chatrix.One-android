@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Pratinjau tautan</string>
     <string name="chatrix_pref_link_previews_summary">Tampilkan judul dan gambar untuk tautan dari kontak Anda. Untuk itu aplikasi membuka tautan, sehingga situs web dapat melihat alamat IP Anda dan kapan Anda membuka obrolan. Mati saat Tor aktif.</string>
     <string name="chatrix_voice_speed">Kecepatan pemutaran</string>
+    <string name="chatrix_reactions_show_all">Tampilkan semua reaksi</string>
+    <string name="chatrix_reactions_show_fewer">Tampilkan lebih sedikit reaksi</string>
 </resources>

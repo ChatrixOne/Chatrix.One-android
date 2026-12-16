@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Linkvorschau</string>
     <string name="chatrix_pref_link_previews_summary">Für Links von deinen Kontakten einen Titel und ein Bild zeigen. Dafür öffnet die App den Link, sodass die Website deine IP-Adresse sehen kann und erfährt, wann du den Chat öffnest. Aus, wenn Tor eingeschaltet ist.</string>
     <string name="chatrix_voice_speed">Wiedergabegeschwindigkeit</string>
+    <string name="chatrix_reactions_show_all">Alle Reaktionen anzeigen</string>
+    <string name="chatrix_reactions_show_fewer">Weniger Reaktionen anzeigen</string>
 </resources>

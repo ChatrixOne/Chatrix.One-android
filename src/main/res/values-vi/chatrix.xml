@@ -50,4 +50,6 @@
     <string name="chatrix_pref_link_previews">Xem trước liên kết</string>
     <string name="chatrix_pref_link_previews_summary">Hiện tiêu đề và hình ảnh cho liên kết từ danh bạ của bạn. Để lấy chúng, ứng dụng mở liên kết, nên trang web có thể thấy địa chỉ IP của bạn và thời điểm bạn mở cuộc trò chuyện. Tắt khi bật Tor.</string>
     <string name="chatrix_voice_speed">Tốc độ phát</string>
+    <string name="chatrix_reactions_show_all">Hiện tất cả cảm xúc</string>
+    <string name="chatrix_reactions_show_fewer">Hiện ít cảm xúc hơn</string>
 </resources>
