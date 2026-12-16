@@ -12,6 +12,7 @@ import android.view.ViewConfiguration;
 import android.widget.ListView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import eu.siacs.conversations.ui.chatrix.TapTargets;
 
 /**
  * Chatrix.One: ListView for the chat transcript that adds quick gestures on message rows.
@@ -93,6 +94,13 @@ public class MessageListView extends ListView {
                                 }
                                 final int position = pointToPosition((int) e.getX(), (int) e.getY());
                                 if (position == INVALID_POSITION) {
+                                    return false;
+                                }
+                                // the first tap already opened a link, picture or button there
+                                final View row = getChildAt(position - getFirstVisiblePosition());
+                                if (row != null
+                                        && TapTargets.handlesTap(
+                                                row, e.getX() - row.getLeft(), e.getY() - row.getTop())) {
                                     return false;
                                 }
                                 if (listener.onDoubleTap(position)) {
