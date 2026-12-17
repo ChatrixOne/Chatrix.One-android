@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Vitesse de lecture</string>
     <string name="chatrix_reactions_show_all">Afficher toutes les réactions</string>
     <string name="chatrix_reactions_show_fewer">Afficher moins de réactions</string>
+    <string name="chatrix_status_sent">Envoyé</string>
+    <string name="chatrix_status_delivered">Distribué</string>
+    <string name="chatrix_status_read">Lu</string>
+    <string name="chatrix_status_edited">Modifié</string>
+    <string name="chatrix_status_verified">Chiffré avec une clé vérifiée</string>
+    <string name="chatrix_status_encrypted">Chiffré</string>
 </resources>

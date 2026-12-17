@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Lejátszási sebesség</string>
     <string name="chatrix_reactions_show_all">Összes reakció megjelenítése</string>
     <string name="chatrix_reactions_show_fewer">Kevesebb reakció megjelenítése</string>
+    <string name="chatrix_status_sent">Elküldve</string>
+    <string name="chatrix_status_delivered">Kézbesítve</string>
+    <string name="chatrix_status_read">Elolvasva</string>
+    <string name="chatrix_status_edited">Szerkesztve</string>
+    <string name="chatrix_status_verified">Ellenőrzött kulccsal titkosítva</string>
+    <string name="chatrix_status_encrypted">Titkosítva</string>
 </resources>

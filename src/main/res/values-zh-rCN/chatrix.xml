@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">播放速度</string>
     <string name="chatrix_reactions_show_all">显示所有回应</string>
     <string name="chatrix_reactions_show_fewer">显示较少回应</string>
+    <string name="chatrix_status_sent">已发送</string>
+    <string name="chatrix_status_delivered">已送达</string>
+    <string name="chatrix_status_read">已读</string>
+    <string name="chatrix_status_edited">已编辑</string>
+    <string name="chatrix_status_verified">已用经过验证的密钥加密</string>
+    <string name="chatrix_status_encrypted">已加密</string>
 </resources>

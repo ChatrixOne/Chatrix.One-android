@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Oynatma hızı</string>
     <string name="chatrix_reactions_show_all">Tüm tepkileri göster</string>
     <string name="chatrix_reactions_show_fewer">Daha az tepki göster</string>
+    <string name="chatrix_status_sent">Gönderildi</string>
+    <string name="chatrix_status_delivered">İletildi</string>
+    <string name="chatrix_status_read">Okundu</string>
+    <string name="chatrix_status_edited">Düzenlendi</string>
+    <string name="chatrix_status_verified">Doğrulanmış bir anahtarla şifrelendi</string>
+    <string name="chatrix_status_encrypted">Şifrelendi</string>
 </resources>

@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Швидкість відтворення</string>
     <string name="chatrix_reactions_show_all">Показати всі реакції</string>
     <string name="chatrix_reactions_show_fewer">Показати менше реакцій</string>
+    <string name="chatrix_status_sent">Надіслано</string>
+    <string name="chatrix_status_delivered">Доставлено</string>
+    <string name="chatrix_status_read">Прочитано</string>
+    <string name="chatrix_status_edited">Змінено</string>
+    <string name="chatrix_status_verified">Зашифровано перевіреним ключем</string>
+    <string name="chatrix_status_encrypted">Зашифровано</string>
 </resources>

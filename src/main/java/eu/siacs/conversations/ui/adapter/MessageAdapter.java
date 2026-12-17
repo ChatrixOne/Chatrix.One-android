@@ -74,6 +74,7 @@ import eu.siacs.conversations.ui.ConversationFragment;
 import eu.siacs.conversations.ui.ConversationsActivity;
 import eu.siacs.conversations.ui.XmppActivity;
 import eu.siacs.conversations.ui.chatrix.ReadTicks;
+import eu.siacs.conversations.ui.chatrix.StatusLabels;
 import eu.siacs.conversations.ui.service.AudioPlayer;
 import eu.siacs.conversations.ui.text.DividerSpan;
 import eu.siacs.conversations.ui.text.FixedURLSpan;
@@ -245,6 +246,8 @@ public class MessageAdapter extends ArrayAdapter<Message> {
                         status,
                         bubbleColor == BubbleColor.TERTIARY,
                         bubbleToOnSurfaceColor(viewHolder.indicatorReceived(), bubbleColor));
+                // Chatrix.One: TalkBack says sent / delivered / read
+                StatusLabels.tick(viewHolder.indicatorReceived(), message, status);
                 viewHolder.indicatorReceived().setVisibility(View.VISIBLE);
             }
         } else {
@@ -285,10 +288,13 @@ public class MessageAdapter extends ArrayAdapter<Message> {
             } else {
                 setImageTint(viewHolder.indicatorSecurity(), bubbleColor);
             }
+            // Chatrix.One: TalkBack names the lock
+            StatusLabels.security(viewHolder.indicatorSecurity(), message.getEncryption(), verified);
             viewHolder.indicatorSecurity().setVisibility(View.VISIBLE);
         }
 
         if (message.edited()) {
+            StatusLabels.edited(viewHolder.indicatorEdit()); // Chatrix.One: TalkBack says "Edited"
             viewHolder.indicatorEdit().setVisibility(View.VISIBLE);
             if (error && sent) {
                 setImageTintError(viewHolder.indicatorEdit());

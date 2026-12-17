@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">سرعة التشغيل</string>
     <string name="chatrix_reactions_show_all">عرض كل التفاعلات</string>
     <string name="chatrix_reactions_show_fewer">عرض تفاعلات أقل</string>
+    <string name="chatrix_status_sent">تم الإرسال</string>
+    <string name="chatrix_status_delivered">تم التسليم</string>
+    <string name="chatrix_status_read">تمت القراءة</string>
+    <string name="chatrix_status_edited">معدّلة</string>
+    <string name="chatrix_status_verified">مشفّرة بمفتاح موثّق</string>
+    <string name="chatrix_status_encrypted">مشفّرة</string>
 </resources>

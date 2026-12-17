@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Toistonopeus</string>
     <string name="chatrix_reactions_show_all">Näytä kaikki reaktiot</string>
     <string name="chatrix_reactions_show_fewer">Näytä vähemmän reaktioita</string>
+    <string name="chatrix_status_sent">Lähetetty</string>
+    <string name="chatrix_status_delivered">Toimitettu</string>
+    <string name="chatrix_status_read">Luettu</string>
+    <string name="chatrix_status_edited">Muokattu</string>
+    <string name="chatrix_status_verified">Salattu vahvistetulla avaimella</string>
+    <string name="chatrix_status_encrypted">Salattu</string>
 </resources>

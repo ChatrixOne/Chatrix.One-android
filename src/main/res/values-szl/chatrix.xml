@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Gibkość grania</string>
     <string name="chatrix_reactions_show_all">Pokŏż wszyjske reakcyje</string>
     <string name="chatrix_reactions_show_fewer">Pokŏż mynij reakcyji</string>
+    <string name="chatrix_status_sent">Posłane</string>
+    <string name="chatrix_status_delivered">Doręczōne</string>
+    <string name="chatrix_status_read">Przeczytane</string>
+    <string name="chatrix_status_edited">Edytowane</string>
+    <string name="chatrix_status_verified">Zaszyfrowane sprawdzōnym kluczym</string>
+    <string name="chatrix_status_encrypted">Zaszyfrowane</string>
 </resources>

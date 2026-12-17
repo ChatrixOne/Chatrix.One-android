@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Kecepatan pemutaran</string>
     <string name="chatrix_reactions_show_all">Tampilkan semua reaksi</string>
     <string name="chatrix_reactions_show_fewer">Tampilkan lebih sedikit reaksi</string>
+    <string name="chatrix_status_sent">Terkirim</string>
+    <string name="chatrix_status_delivered">Tersampaikan</string>
+    <string name="chatrix_status_read">Dibaca</string>
+    <string name="chatrix_status_edited">Diedit</string>
+    <string name="chatrix_status_verified">Dienkripsi dengan kunci terverifikasi</string>
+    <string name="chatrix_status_encrypted">Dienkripsi</string>
 </resources>

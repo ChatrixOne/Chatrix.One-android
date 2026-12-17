@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Ταχύτητα αναπαραγωγής</string>
     <string name="chatrix_reactions_show_all">Εμφάνιση όλων των αντιδράσεων</string>
     <string name="chatrix_reactions_show_fewer">Εμφάνιση λιγότερων αντιδράσεων</string>
+    <string name="chatrix_status_sent">Στάλθηκε</string>
+    <string name="chatrix_status_delivered">Παραδόθηκε</string>
+    <string name="chatrix_status_read">Διαβάστηκε</string>
+    <string name="chatrix_status_edited">Επεξεργασμένο</string>
+    <string name="chatrix_status_verified">Κρυπτογραφημένο με επαληθευμένο κλειδί</string>
+    <string name="chatrix_status_encrypted">Κρυπτογραφημένο</string>
 </resources>

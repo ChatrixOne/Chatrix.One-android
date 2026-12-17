@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">מהירות ההשמעה</string>
     <string name="chatrix_reactions_show_all">הצגת כל התגובות</string>
     <string name="chatrix_reactions_show_fewer">הצגת פחות תגובות</string>
+    <string name="chatrix_status_sent">נשלח</string>
+    <string name="chatrix_status_delivered">נמסר</string>
+    <string name="chatrix_status_read">נקרא</string>
+    <string name="chatrix_status_edited">נערך</string>
+    <string name="chatrix_status_verified">מוצפן במפתח מאומת</string>
+    <string name="chatrix_status_encrypted">מוצפן</string>
 </resources>

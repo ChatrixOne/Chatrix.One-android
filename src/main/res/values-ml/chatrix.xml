@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">പ്ലേബാക്ക് വേഗത</string>
     <string name="chatrix_reactions_show_all">എല്ലാ പ്രതികരണങ്ങളും കാണിക്കുക</string>
     <string name="chatrix_reactions_show_fewer">കുറച്ച് പ്രതികരണങ്ങൾ കാണിക്കുക</string>
+    <string name="chatrix_status_sent">അയച്ചു</string>
+    <string name="chatrix_status_delivered">എത്തിച്ചു</string>
+    <string name="chatrix_status_read">വായിച്ചു</string>
+    <string name="chatrix_status_edited">തിരുത്തിയത്</string>
+    <string name="chatrix_status_verified">സ്ഥിരീകരിച്ച കീ ഉപയോഗിച്ച് എൻക്രിപ്റ്റ് ചെയ്തത്</string>
+    <string name="chatrix_status_encrypted">എൻക്രിപ്റ്റ് ചെയ്തത്</string>
 </resources>

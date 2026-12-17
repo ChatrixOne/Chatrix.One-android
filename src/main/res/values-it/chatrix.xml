@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Velocità di riproduzione</string>
     <string name="chatrix_reactions_show_all">Mostra tutte le reazioni</string>
     <string name="chatrix_reactions_show_fewer">Mostra meno reazioni</string>
+    <string name="chatrix_status_sent">Inviato</string>
+    <string name="chatrix_status_delivered">Consegnato</string>
+    <string name="chatrix_status_read">Letto</string>
+    <string name="chatrix_status_edited">Modificato</string>
+    <string name="chatrix_status_verified">Cifrato con una chiave verificata</string>
+    <string name="chatrix_status_encrypted">Cifrato</string>
 </resources>

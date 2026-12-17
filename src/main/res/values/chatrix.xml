@@ -78,4 +78,11 @@
     <string name="chatrix_voice_speed">Playback speed</string>
     <string name="chatrix_reactions_show_all">Show all reactions</string>
     <string name="chatrix_reactions_show_fewer">Show fewer reactions</string>
+    <!-- spoken by TalkBack for the status icons next to a message's time; "Read" = the message has been read -->
+    <string name="chatrix_status_sent">Sent</string>
+    <string name="chatrix_status_delivered">Delivered</string>
+    <string name="chatrix_status_read">Read</string>
+    <string name="chatrix_status_edited">Edited</string>
+    <string name="chatrix_status_verified">Encrypted with a verified key</string>
+    <string name="chatrix_status_encrypted">Encrypted</string>
 </resources>

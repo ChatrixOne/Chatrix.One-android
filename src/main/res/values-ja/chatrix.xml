@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">再生速度</string>
     <string name="chatrix_reactions_show_all">すべてのリアクションを表示</string>
     <string name="chatrix_reactions_show_fewer">表示するリアクションを減らす</string>
+    <string name="chatrix_status_sent">送信済み</string>
+    <string name="chatrix_status_delivered">配信済み</string>
+    <string name="chatrix_status_read">既読</string>
+    <string name="chatrix_status_edited">編集済み</string>
+    <string name="chatrix_status_verified">検証済みの鍵で暗号化</string>
+    <string name="chatrix_status_encrypted">暗号化済み</string>
 </resources>

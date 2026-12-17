@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Tốc độ phát</string>
     <string name="chatrix_reactions_show_all">Hiện tất cả cảm xúc</string>
     <string name="chatrix_reactions_show_fewer">Hiện ít cảm xúc hơn</string>
+    <string name="chatrix_status_sent">Đã gửi</string>
+    <string name="chatrix_status_delivered">Đã chuyển</string>
+    <string name="chatrix_status_read">Đã xem</string>
+    <string name="chatrix_status_edited">Đã sửa</string>
+    <string name="chatrix_status_verified">Được mã hóa bằng khóa đã xác minh</string>
+    <string name="chatrix_status_encrypted">Được mã hóa</string>
 </resources>

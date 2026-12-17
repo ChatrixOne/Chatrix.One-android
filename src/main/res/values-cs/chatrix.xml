@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Rychlost přehrávání</string>
     <string name="chatrix_reactions_show_all">Zobrazit všechny reakce</string>
     <string name="chatrix_reactions_show_fewer">Zobrazit méně reakcí</string>
+    <string name="chatrix_status_sent">Odesláno</string>
+    <string name="chatrix_status_delivered">Doručeno</string>
+    <string name="chatrix_status_read">Přečteno</string>
+    <string name="chatrix_status_edited">Upraveno</string>
+    <string name="chatrix_status_verified">Šifrováno ověřeným klíčem</string>
+    <string name="chatrix_status_encrypted">Šifrováno</string>
 </resources>

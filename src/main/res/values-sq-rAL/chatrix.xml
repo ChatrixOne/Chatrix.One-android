@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Shpejtësia e luajtjes</string>
     <string name="chatrix_reactions_show_all">Shfaq të gjitha reagimet</string>
     <string name="chatrix_reactions_show_fewer">Shfaq më pak reagime</string>
+    <string name="chatrix_status_sent">U dërgua</string>
+    <string name="chatrix_status_delivered">U dorëzua</string>
+    <string name="chatrix_status_read">U lexua</string>
+    <string name="chatrix_status_edited">E përpunuar</string>
+    <string name="chatrix_status_verified">E fshehtëzuar me kyç të verifikuar</string>
+    <string name="chatrix_status_encrypted">E fshehtëzuar</string>
 </resources>

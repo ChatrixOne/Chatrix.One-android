@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Brzina reprodukcije</string>
     <string name="chatrix_reactions_show_all">Prikaži sve reakcije</string>
     <string name="chatrix_reactions_show_fewer">Prikaži manje reakcija</string>
+    <string name="chatrix_status_sent">Poslano</string>
+    <string name="chatrix_status_delivered">Isporučeno</string>
+    <string name="chatrix_status_read">Pročitano</string>
+    <string name="chatrix_status_edited">Uređeno</string>
+    <string name="chatrix_status_verified">Šifrirano potvrđenim ključem</string>
+    <string name="chatrix_status_encrypted">Šifrirano</string>
 </resources>

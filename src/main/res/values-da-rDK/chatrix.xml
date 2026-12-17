@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Afspilningshastighed</string>
     <string name="chatrix_reactions_show_all">Vis alle reaktioner</string>
     <string name="chatrix_reactions_show_fewer">Vis færre reaktioner</string>
+    <string name="chatrix_status_sent">Sendt</string>
+    <string name="chatrix_status_delivered">Leveret</string>
+    <string name="chatrix_status_read">Læst</string>
+    <string name="chatrix_status_edited">Redigeret</string>
+    <string name="chatrix_status_verified">Krypteret med en bekræftet nøgle</string>
+    <string name="chatrix_status_encrypted">Krypteret</string>
 </resources>

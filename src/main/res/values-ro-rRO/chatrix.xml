@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Viteza de redare</string>
     <string name="chatrix_reactions_show_all">Afișează toate reacțiile</string>
     <string name="chatrix_reactions_show_fewer">Afișează mai puține reacții</string>
+    <string name="chatrix_status_sent">Trimis</string>
+    <string name="chatrix_status_delivered">Livrat</string>
+    <string name="chatrix_status_read">Citit</string>
+    <string name="chatrix_status_edited">Editat</string>
+    <string name="chatrix_status_verified">Criptat cu o cheie verificată</string>
+    <string name="chatrix_status_encrypted">Criptat</string>
 </resources>

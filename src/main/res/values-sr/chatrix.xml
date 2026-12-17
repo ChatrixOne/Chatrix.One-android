@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Брзина репродукције</string>
     <string name="chatrix_reactions_show_all">Прикажи све реакције</string>
     <string name="chatrix_reactions_show_fewer">Прикажи мање реакција</string>
+    <string name="chatrix_status_sent">Послато</string>
+    <string name="chatrix_status_delivered">Испоручено</string>
+    <string name="chatrix_status_read">Прочитано</string>
+    <string name="chatrix_status_edited">Измењено</string>
+    <string name="chatrix_status_verified">Шифровано провереним кључем</string>
+    <string name="chatrix_status_encrypted">Шифровано</string>
 </resources>

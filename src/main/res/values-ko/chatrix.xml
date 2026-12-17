@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">재생 속도</string>
     <string name="chatrix_reactions_show_all">모든 반응 보기</string>
     <string name="chatrix_reactions_show_fewer">반응 접기</string>
+    <string name="chatrix_status_sent">보냄</string>
+    <string name="chatrix_status_delivered">전달됨</string>
+    <string name="chatrix_status_read">읽음</string>
+    <string name="chatrix_status_edited">수정됨</string>
+    <string name="chatrix_status_verified">확인된 키로 암호화됨</string>
+    <string name="chatrix_status_encrypted">암호화됨</string>
 </resources>

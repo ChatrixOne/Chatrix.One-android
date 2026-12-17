@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Afspeelsnelheid</string>
     <string name="chatrix_reactions_show_all">Alle reacties tonen</string>
     <string name="chatrix_reactions_show_fewer">Minder reacties tonen</string>
+    <string name="chatrix_status_sent">Verzonden</string>
+    <string name="chatrix_status_delivered">Afgeleverd</string>
+    <string name="chatrix_status_read">Gelezen</string>
+    <string name="chatrix_status_edited">Bewerkt</string>
+    <string name="chatrix_status_verified">Versleuteld met een geverifieerde sleutel</string>
+    <string name="chatrix_status_encrypted">Versleuteld</string>
 </resources>

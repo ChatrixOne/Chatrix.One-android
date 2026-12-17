@@ -94,6 +94,9 @@ public class ConversationAdapter
             }
         } else {
             viewHolder.binding.messageStatus.setImageResource(messageStatusDrawable);
+            // Chatrix.One: TalkBack says sent / delivered / read
+            eu.siacs.conversations.ui.chatrix.StatusLabels.tick(
+                    viewHolder.binding.messageStatus, message, status);
             if (status == Message.STATUS_SEND_DISPLAYED) {
                 viewHolder.binding.messageStatus.setImageResource(R.drawable.ic_done_all_bold_24dp);
                 ImageViewCompat.setImageTintList(

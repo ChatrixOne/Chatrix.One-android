@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Erreprodukzio-abiadura</string>
     <string name="chatrix_reactions_show_all">Erakutsi erreakzio guztiak</string>
     <string name="chatrix_reactions_show_fewer">Erakutsi erreakzio gutxiago</string>
+    <string name="chatrix_status_sent">Bidalita</string>
+    <string name="chatrix_status_delivered">Entregatuta</string>
+    <string name="chatrix_status_read">Irakurrita</string>
+    <string name="chatrix_status_edited">Editatuta</string>
+    <string name="chatrix_status_verified">Egiaztatutako gako batekin zifratuta</string>
+    <string name="chatrix_status_encrypted">Zifratuta</string>
 </resources>

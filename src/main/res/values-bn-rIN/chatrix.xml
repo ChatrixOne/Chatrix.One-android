@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">চালানোর গতি</string>
     <string name="chatrix_reactions_show_all">সব প্রতিক্রিয়া দেখান</string>
     <string name="chatrix_reactions_show_fewer">কম প্রতিক্রিয়া দেখান</string>
+    <string name="chatrix_status_sent">পাঠানো হয়েছে</string>
+    <string name="chatrix_status_delivered">পৌঁছেছে</string>
+    <string name="chatrix_status_read">পড়া হয়েছে</string>
+    <string name="chatrix_status_edited">সম্পাদিত</string>
+    <string name="chatrix_status_verified">যাচাই করা কী দিয়ে এনক্রিপ্ট করা</string>
+    <string name="chatrix_status_encrypted">এনক্রিপ্ট করা</string>
 </resources>

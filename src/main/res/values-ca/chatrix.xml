@@ -52,4 +52,10 @@
     <string name="chatrix_voice_speed">Velocitat de reproducció</string>
     <string name="chatrix_reactions_show_all">Mostra totes les reaccions</string>
     <string name="chatrix_reactions_show_fewer">Mostra menys reaccions</string>
+    <string name="chatrix_status_sent">Enviat</string>
+    <string name="chatrix_status_delivered">Lliurat</string>
+    <string name="chatrix_status_read">Llegit</string>
+    <string name="chatrix_status_edited">Editat</string>
+    <string name="chatrix_status_verified">Xifrat amb una clau verificada</string>
+    <string name="chatrix_status_encrypted">Xifrat</string>
 </resources>
