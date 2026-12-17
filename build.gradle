@@ -110,8 +110,8 @@ android {
 
     defaultConfig {
         minSdk = 23
-        versionCode = 4218808 // Chatrix.One: upstream 42188, fork release 08
-        versionName = '2.21.5-cx1.8'
+        versionCode = 4218809 // Chatrix.One: upstream 42188, fork release 09
+        versionName = '2.21.5-cx1.9'
         applicationId = 'eu.siacs.conversations'
         resValue('string', 'applicationId', applicationId)
         def appName = "Conversations"
