@@ -2,6 +2,7 @@ package eu.siacs.conversations.ui.chatrix;
 
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
@@ -106,8 +107,12 @@ public final class ReactionRow {
                                     try {
                                         return !collapse(group, uuid, aggregated, n);
                                     } catch (final RuntimeException e) {
+                                        // nothing stays hidden without a "+N" to open it
+                                        for (int i = 0; i < group.getChildCount(); i++) {
+                                            group.getChildAt(i).setVisibility(View.VISIBLE);
+                                        }
                                         failed(e);
-                                        return true;
+                                        return false;
                                     }
                                 }
                             });
@@ -200,9 +205,17 @@ public final class ReactionRow {
         group.addView(fold, n);
     }
 
-    /** A chip that looks like upstream's reaction chips (same size and colour). */
+    /**
+     * A chip that looks like upstream's reaction chips (same size and colour; 33 dp, no 48 dp
+     * touch area, user's pick 2026-12-17: wider gaps would fit fewer chips). It has its layout
+     * params from the start: a TextView measured without them throws on its next setText
+     * (TextView.checkForRelayout), which hid chips without a "+N" in cx1.8 (A1).
+     */
     private static Chip chip(final ChipGroup group) {
         final Chip chip = new Chip(group.getContext());
+        chip.setLayoutParams(
+                new ChipGroup.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         chip.setEnsureMinTouchTargetSize(false);
         chip.setChipStartPadding(0.0f);
         chip.setChipEndPadding(0.0f);
