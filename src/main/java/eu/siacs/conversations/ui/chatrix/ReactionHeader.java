@@ -3,6 +3,7 @@ package eu.siacs.conversations.ui.chatrix;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -21,7 +22,28 @@ import java.util.function.Consumer;
 /** Chatrix.One: row of quick reaction emojis shown as header of the message context menu. */
 public final class ReactionHeader {
 
+    /** The visible circle; cells sit side by side, so the row is as wide as before (cx1.8). */
+    static final int CIRCLE_DP = 38;
+
+    static final int CELL_WIDTH_DP = CIRCLE_DP + 2;
+
+    /** 48 dp tall touch area (accessibility check 2026-12-16, A4); the circle stays 38 dp. */
+    static final int CELL_HEIGHT_DP = 48;
+
+    static final int EMOJI_SP = 22;
+
+    /**
+     * Emojis grow with the system font size up to this, so they stay inside their circle and do
+     * not touch at the largest font (A4); seven of them must still fit in the menu's width.
+     */
+    static final int EMOJI_MAX_DP = 26;
+
     private ReactionHeader() {}
+
+    /** Emoji size in px: the user's font size, but never bigger than {@link #EMOJI_MAX_DP}. */
+    static float emojiPx(final float scaledPx, final float density) {
+        return Math.min(scaledPx, EMOJI_MAX_DP * density);
+    }
 
     public static View create(
             final Context context,
@@ -39,7 +61,8 @@ public final class ReactionHeader {
         final LinearLayout header = new LinearLayout(context);
         header.setOrientation(LinearLayout.VERTICAL);
         header.setPadding(
-                (int) (12 * density), (int) (14 * density), (int) (12 * density), (int) (2 * density));
+                (int) (12 * density), (int) (9 * density), (int) (12 * density), (int) (2 * density));
+        // top 9 dp + the cell's 5 dp above the circle = the 14 dp the circles had before
 
         final LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -53,10 +76,22 @@ public final class ReactionHeader {
         for (final String emoji : QuickActions.rowEmojis(allowed)) {
             final TextView tv = new TextView(context);
             tv.setText(emoji);
-            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+            // applyDimension follows Android 14's non-linear font scaling
+            tv.setTextSize(
+                    TypedValue.COMPLEX_UNIT_PX,
+                    emojiPx(
+                            TypedValue.applyDimension(
+                                    TypedValue.COMPLEX_UNIT_SP,
+                                    EMOJI_SP,
+                                    context.getResources().getDisplayMetrics()),
+                            density));
             tv.setGravity(Gravity.CENTER);
             tv.setContentDescription(emoji);
-            tv.setBackground(circle(accent, ours.contains(emoji)));
+            final int insetX = Math.round((CELL_WIDTH_DP - CIRCLE_DP) / 2f * density);
+            final int insetY = Math.round((CELL_HEIGHT_DP - CIRCLE_DP) / 2f * density);
+            tv.setBackground(
+                    new InsetDrawable(
+                            circle(accent, ours.contains(emoji)), insetX, insetY, insetX, insetY));
             tv.setOnClickListener(
                     v -> {
                         v.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
@@ -80,10 +115,8 @@ public final class ReactionHeader {
 
     private static LinearLayout.LayoutParams cell(final float density) {
         // fixed size cells packed in the centre instead of stretched across the dialog
-        final int size = (int) (38 * density);
-        final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-        lp.setMargins((int) (1 * density), 0, (int) (1 * density), 0);
-        return lp;
+        return new LinearLayout.LayoutParams(
+                Math.round(CELL_WIDTH_DP * density), Math.round(CELL_HEIGHT_DP * density));
     }
 
     private static RippleDrawable circle(final int accent, final boolean selected) {
