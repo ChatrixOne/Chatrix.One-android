@@ -67,20 +67,32 @@
 
 
 
-                        <LinearLayout
+                        <!-- Chatrix.One: a Flow instead of one row, so a long text moves the
+                             second button to its own line (ButtonBoxTest) -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
                             android:id="@+id/button_box"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_below="@+id/details_contact_xmpp_address"
-                            android:layout_centerHorizontal="true"
-                            android:layout_marginTop="16dp"
-                            android:orientation="horizontal">
+                            android:layout_marginTop="16dp">
+
+                            <androidx.constraintlayout.helper.widget.Flow
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                app:constraint_referenced_ids="add_contact_button,add_address_book"
+                                app:flow_horizontalGap="16dp"
+                                app:flow_horizontalStyle="packed"
+                                app:flow_verticalAlign="center"
+                                app:flow_verticalGap="8dp"
+                                app:flow_wrapMode="chain"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <Button
                                 android:id="@+id/add_contact_button"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="8dp"
                                 android:text="@string/add_contact" />
 
                             <Button
@@ -88,10 +100,9 @@
                                 style="@style/Widget.Material3.Button.TonalButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="8dp"
                                 android:text="@string/save_to_contact"
                                 app:icon="@drawable/ic_contacts_24dp" />
-                        </LinearLayout>
+                        </androidx.constraintlayout.widget.ConstraintLayout>
 
 
                         <androidx.constraintlayout.widget.ConstraintLayout
