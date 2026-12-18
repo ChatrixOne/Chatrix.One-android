@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Chatrix.One palette, from chatrix.one styles.css -->
+<!-- Chatrix.One palette, from chatrix.one styles.css. Fills with white text use the deep
+     green #007A59 (contrast pick A, 2026-12-18); dark primary stays bright with dark text.
+     ThemeContrastTest checks every text pair. -->
 <resources>
-    <color name="md_theme_light_primary">#008C66</color>
+    <color name="md_theme_light_primary">#007A59</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_primaryContainer">#00A87A</color>
+    <color name="md_theme_light_primaryContainer">#007A59</color>
     <color name="md_theme_light_onPrimaryContainer">#FFFFFF</color>
     <color name="md_theme_light_secondary">#3D4E63</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
     <color name="md_theme_light_secondaryContainer">#FFFFFF</color>
     <color name="md_theme_light_onSecondaryContainer">#0F1824</color>
-    <color name="md_theme_light_tertiary">#008C66</color>
+    <color name="md_theme_light_tertiary">#007A59</color>
     <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_tertiaryContainer">#00A07A</color>
+    <color name="md_theme_light_tertiaryContainer">#007A59</color>
     <color name="md_theme_light_onTertiaryContainer">#FFFFFF</color>
     <color name="md_theme_light_error">#BA1A1A</color>
     <color name="md_theme_light_errorContainer">#FFDAD6</color>
@@ -33,7 +35,7 @@
     <color name="md_theme_light_scrim">#000000</color>
     <color name="md_theme_dark_primary">#00C896</color>
     <color name="md_theme_dark_onPrimary">#00382A</color>
-    <color name="md_theme_dark_primaryContainer">#00A87A</color>
+    <color name="md_theme_dark_primaryContainer">#007A59</color>
     <color name="md_theme_dark_onPrimaryContainer">#FFFFFF</color>
     <color name="md_theme_dark_secondary">#8892A4</color>
     <color name="md_theme_dark_onSecondary">#1C2433</color>
@@ -41,7 +43,7 @@
     <color name="md_theme_dark_onSecondaryContainer">#E2E8F0</color>
     <color name="md_theme_dark_tertiary">#00C896</color>
     <color name="md_theme_dark_onTertiary">#00382A</color>
-    <color name="md_theme_dark_tertiaryContainer">#00936B</color>
+    <color name="md_theme_dark_tertiaryContainer">#007A59</color>
     <color name="md_theme_dark_onTertiaryContainer">#FFFFFF</color>
     <color name="md_theme_dark_error">#FFB4AB</color>
     <color name="md_theme_dark_errorContainer">#93000A</color>
